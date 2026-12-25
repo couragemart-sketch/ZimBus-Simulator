@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 const rnd=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);};
-const TYPE={house:[5,3,4,0xd8c3a0,0xa8452f],factory:[11,5,8,0xb9bec4,0x6f767d],shop:[7,7,6,0xe4ded2,0x8a8f99]};
-// Mutare streets, suburbs and place names. Returns obstacles so vegetation stays off them.
+const TYPE={house:[5,3,4,0xd8c3a0,0xa8452f],factory:[11,5,8,0xb9bec4,0x6f767d],shop:[7,7,6,0xe4ded2,0x8a8f99],tower:[9,20,9,0x8fa6b8,0x4d5a66]};
+// City (Mutare, Harare) streets, suburbs and place names. Returns obstacles so vegetation stays off them.
 export function buildMutare(scene,data,ground,roads){
   const streets=data.streets.map(s=>{
     const c=new THREE.CatmullRomCurve3(s.points.map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');
@@ -21,7 +21,7 @@ export function buildMutare(scene,data,ground,roads){
   }
   for(const p of data.places)label(p.name,p.pos[0],p.pos[1],16,'#7a3b10');
   const all=[...roads,...streets],free=(x,z,m)=>all.every(r=>r.pts.every(p=>Math.abs(p.x-x)>r.half+m||Math.abs(p.z-z)>r.half+m));
-  const near=(x,z)=>Math.hypot(x-13254,z+113)<30; // keep the depot pad clear
+  const near=(x,z)=>Math.hypot(x-data.centre[0]-24,z-data.centre[1]-20)<30; // keep the depot pad clear
   const blocks=[],o=new THREE.Object3D();
   for(const [type,[w,h,d,wall,roof]] of Object.entries(TYPE)){
     const spots=[];
@@ -29,7 +29,7 @@ export function buildMutare(scene,data,ground,roads){
       if(Math.hypot(x-q.pos[0],z-q.pos[1])<=q.r&&rnd(x,z)<.75&&!near(x,z)&&free(x,z,w/2+2)&&!spots.some(s=>Math.abs(s[0]-x)<w&&Math.abs(s[1]-z)<d))spots.push([x,z]);
     for(const [geo,color] of [[new THREE.BoxGeometry(w,h,d).translate(0,h/2,0),wall],[new THREE.BoxGeometry(w+.6,.8,d+.6).translate(0,h+.4,0),roof]]){
       const m=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color}),spots.length);m.frustumCulled=false;
-      spots.forEach(([x,z],i)=>{o.position.set(x,ground(x,z),z);o.updateMatrix();m.setMatrixAt(i,o.matrix);});scene.add(m);
+      spots.forEach(([x,z],i)=>{o.position.set(x,ground(x,z),z);o.scale.set(1,type=='tower'?.6+rnd(z,x):1,1);o.updateMatrix();m.setMatrixAt(i,o.matrix);});scene.add(m);
     }
     for(const [x,z] of spots)blocks.push({half:w/2,pts:[{x,z}]});
   }
