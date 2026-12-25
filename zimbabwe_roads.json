@@ -30,26 +30,22 @@
    ]
   },
   {
-   "id": "rusape-mutare",
+   "id": "rusape-nyazura",
    "from": "rusape",
+   "to": "nyazura",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "nyazura-mutare",
+   "from": "nyazura",
    "to": "mutare",
    "class": "trunk",
    "lanes": 2,
    "speed_limit": 80,
-   "waypoints": [
-    [
-     11844.0,
-     -1065.6
-    ],
-    [
-     12684.0,
-     -444.0
-    ],
-    [
-     12978.0,
-     -266.4
-    ]
-   ]
+   "waypoints": []
   },
   {
    "id": "mutare-forbes",
@@ -165,36 +161,49 @@
    ]
   },
   {
-   "id": "lupane-hwange",
+   "id": "lupane-dahlia",
    "from": "lupane",
+   "to": "dahlia",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": []
+  },
+  {
+   "id": "dahlia-dete",
+   "from": "dahlia",
+   "to": "dete",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": []
+  },
+  {
+   "id": "dete-hwange",
+   "from": "dete",
    "to": "hwange",
    "class": "trunk",
    "lanes": 2,
    "speed_limit": 100,
-   "waypoints": [
-    [
-     -9660.0,
-     -1198.8
-    ],
-    [
-     -10920.0,
-     -1642.8
-    ]
-   ]
+   "waypoints": []
   },
   {
-   "id": "hwange-vicfalls",
+   "id": "hwange-matetsi",
    "from": "hwange",
+   "to": "matetsi",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "matetsi-vicfalls",
+   "from": "matetsi",
    "to": "vicfalls",
    "class": "trunk",
    "lanes": 2,
    "speed_limit": 80,
-   "waypoints": [
-    [
-     -14070.0,
-     -3774.0
-    ]
-   ]
+   "waypoints": []
   },
   {
    "id": "vicfalls-kazungula",
@@ -342,6 +351,483 @@
      -12520.8
     ]
    ]
+  },
+  {
+   "id": "harare-chitungwiza",
+   "from": "harare",
+   "to": "chitungwiza",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "chitungwiza-chivhu",
+   "from": "chitungwiza",
+   "to": "chivhu",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "chivhu-mvuma",
+   "from": "chivhu",
+   "to": "mvuma",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "mvuma-masvingo",
+   "from": "mvuma",
+   "to": "masvingo",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "mvuma-gweru",
+   "from": "mvuma",
+   "to": "gweru",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "marondera-hwedza",
+   "from": "marondera",
+   "to": "hwedza",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "rusape-nyanga",
+   "from": "rusape",
+   "to": "nyanga",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "nyanga-mount_nyangani",
+   "from": "nyanga",
+   "to": "mount_nyangani",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "mutare-nyanga",
+   "from": "mutare",
+   "to": "nyanga",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "birchenough-hot_springs",
+   "from": "birchenough",
+   "to": "hot_springs",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "hot_springs-chimanimani",
+   "from": "hot_springs",
+   "to": "chimanimani",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "chimanimani-chipinge",
+   "from": "chimanimani",
+   "to": "chipinge",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "chipinge-birchenough",
+   "from": "chipinge",
+   "to": "birchenough",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "masvingo-gutu",
+   "from": "masvingo",
+   "to": "gutu",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "gutu-glenclova",
+   "from": "gutu",
+   "to": "glenclova",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "glenclova-birchenough",
+   "from": "glenclova",
+   "to": "birchenough",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "masvingo-triangle",
+   "from": "masvingo",
+   "to": "triangle",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "triangle-nandi_mill",
+   "from": "triangle",
+   "to": "nandi_mill",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "nandi_mill-chiredzi",
+   "from": "nandi_mill",
+   "to": "chiredzi",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "chiredzi-mbizi",
+   "from": "chiredzi",
+   "to": "mbizi",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "mbizi-rutenga",
+   "from": "mbizi",
+   "to": "rutenga",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "rutenga-beitbridge",
+   "from": "rutenga",
+   "to": "beitbridge",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "beitbridge-thuli",
+   "from": "beitbridge",
+   "to": "thuli",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "beitbridge-makado",
+   "from": "beitbridge",
+   "to": "makado",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "makado-west_nicholson",
+   "from": "makado",
+   "to": "west_nicholson",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "zvishavane-west_nicholson",
+   "from": "zvishavane",
+   "to": "west_nicholson",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "west_nicholson-gwanda",
+   "from": "west_nicholson",
+   "to": "gwanda",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "gwanda-antelope_mine",
+   "from": "gwanda",
+   "to": "antelope_mine",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "gwanda-esigodini",
+   "from": "gwanda",
+   "to": "esigodini",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "esigodini-bulawayo",
+   "from": "esigodini",
+   "to": "bulawayo",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "bulawayo-plumtree",
+   "from": "bulawayo",
+   "to": "plumtree",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "bulawayo-inyati",
+   "from": "bulawayo",
+   "to": "inyati",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "inyati-eastnor",
+   "from": "inyati",
+   "to": "eastnor",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "dete-kamativi",
+   "from": "dete",
+   "to": "kamativi",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "kamativi-binga",
+   "from": "kamativi",
+   "to": "binga",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "binga-siabuwa",
+   "from": "binga",
+   "to": "siabuwa",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "siabuwa-siyakobvu",
+   "from": "siabuwa",
+   "to": "siyakobvu",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "siyakobvu-karoi",
+   "from": "siyakobvu",
+   "to": "karoi",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "kwekwe-redcliff",
+   "from": "kwekwe",
+   "to": "redcliff",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "kwekwe-gokwe",
+   "from": "kwekwe",
+   "to": "gokwe",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "gweru-shurugwi",
+   "from": "gweru",
+   "to": "shurugwi",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "shurugwi-zvishavane",
+   "from": "shurugwi",
+   "to": "zvishavane",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "chinhoyi-zave",
+   "from": "chinhoyi",
+   "to": "zave",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "zave-kildonan",
+   "from": "zave",
+   "to": "kildonan",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "karoi-mhangura",
+   "from": "karoi",
+   "to": "mhangura",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "chirundu-kanyemba",
+   "from": "chirundu",
+   "to": "kanyemba",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "harare-glendale",
+   "from": "harare",
+   "to": "glendale",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "glendale-bindura",
+   "from": "glendale",
+   "to": "bindura",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "bindura-shamva",
+   "from": "bindura",
+   "to": "shamva",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "glendale-centenary",
+   "from": "glendale",
+   "to": "centenary",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "centenary-muzarabani",
+   "from": "centenary",
+   "to": "muzarabani",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "centenary-mount_darwin",
+   "from": "centenary",
+   "to": "mount_darwin",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
+  },
+  {
+   "id": "harare-mutoko",
+   "from": "harare",
+   "to": "mutoko",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": []
   }
  ]
 }

@@ -10,7 +10,7 @@ button{background:#f2c12e;color:#111;font-weight:700}
 #pad{position:fixed;bottom:12px;left:8px;right:8px;display:flex;gap:8px}#pad button{flex:1;padding:18px;touch-action:none;user-select:none}
 </style>
 <div id="menu" class="panel"><label>Origin<select id="from"></select></label><label>Destination<select id="to"></select></label>
-<canvas id="map" width="310" height="280"></canvas><div id="info"></div><canvas id="profile" width="310" height="70"></canvas><button id="go">Drive route</button></div>
+<button id="go">Drive route</button><canvas id="map" width="310" height="280"></canvas><div id="info"></div><canvas id="profile" width="310" height="70"></canvas></div>
 <div id="hud" class="panel"><div id="speed"></div><canvas id="gps" width="140" height="130"></canvas><button id="routes">Routes</button> <button id="auto">Autodrive</button></div>
 <div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="s">Brake</button><button data-k="w">Gas</button></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>

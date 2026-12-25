@@ -16,7 +16,7 @@ buildCities(scene,world.cities);
 const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale),bus=makeBus(scene),keys={};
 let sel;
 const select=()=>{sel=route(roads,$('from').value,$('to').value);bus.auto=null;describe(sel,world.meta);drawMap($('map'),roads,world.cities,sel);};
-for(const id of['from','to']){for(const c of world.cities)$(id).add(new Option(c.name,c.id));$(id).onchange=select;}
+for(const id of['from','to']){for(const c of [...world.cities].sort((a,b)=>a.name.localeCompare(b.name)))$(id).add(new Option(c.name,c.id));$(id).onchange=select;}
 $('from').value='harare';$('to').value='mutare';select();
 const start=()=>{if(!sel.path.length)return;bus.place(sel.path[0],sel.path[3]);$('menu').className='panel off';};
 bus.place(sel.path[0],sel.path[3]);

@@ -234,32 +234,484 @@
    "elevation_m": 390,
    "tier": "border",
    "biome": "valley"
+  },
+  {
+   "id": "chitungwiza",
+   "name": "Chitungwiza",
+   "x": 6458.6,
+   "z": -4248.5,
+   "y": 142.0,
+   "elevation_m": 1420,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "hwedza",
+   "name": "Hwedza",
+   "x": 8513.3,
+   "z": -2093.2,
+   "y": 138.0,
+   "elevation_m": 1380,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "nyazura",
+   "name": "Nyazura",
+   "x": 11184.3,
+   "z": -1409.8,
+   "y": 118.0,
+   "elevation_m": 1180,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "nyanga",
+   "name": "Nyanga",
+   "x": 13547.1,
+   "z": -3302.3,
+   "y": 168.0,
+   "elevation_m": 1680,
+   "tier": "town",
+   "biome": "eastern"
+  },
+  {
+   "id": "mount_nyangani",
+   "name": "Mount Nyangani",
+   "x": 14009.4,
+   "z": -2986.9,
+   "y": 230.0,
+   "elevation_m": 2300,
+   "tier": "town",
+   "biome": "eastern"
+  },
+  {
+   "id": "chivhu",
+   "name": "Chivhu",
+   "x": 5842.2,
+   "z": 167.3,
+   "y": 145.0,
+   "elevation_m": 1450,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "mvuma",
+   "name": "Mvuma",
+   "x": 3222.6,
+   "z": 1323.8,
+   "y": 135.0,
+   "elevation_m": 1350,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "gutu",
+   "name": "Gutu",
+   "x": 6818.2,
+   "z": 3111.2,
+   "y": 130.0,
+   "elevation_m": 1300,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "glenclova",
+   "name": "Glenclova",
+   "x": 7999.6,
+   "z": 4425.4,
+   "y": 80.0,
+   "elevation_m": 800,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "hot_springs",
+   "name": "Hot Springs",
+   "x": 11646.6,
+   "z": 3111.2,
+   "y": 60.0,
+   "elevation_m": 600,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "chimanimani",
+   "name": "Chimanimani",
+   "x": 14009.4,
+   "z": 3847.2,
+   "y": 150.0,
+   "elevation_m": 1500,
+   "tier": "town",
+   "biome": "eastern"
+  },
+  {
+   "id": "chipinge",
+   "name": "Chipinge",
+   "x": 12828.0,
+   "z": 5424.3,
+   "y": 110.0,
+   "elevation_m": 1100,
+   "tier": "town",
+   "biome": "eastern"
+  },
+  {
+   "id": "nandi_mill",
+   "name": "Nandi Mill",
+   "x": 7845.5,
+   "z": 9051.6,
+   "y": 43.0,
+   "elevation_m": 430,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "chiredzi",
+   "name": "Chiredzi",
+   "x": 8975.6,
+   "z": 9419.5,
+   "y": 43.0,
+   "elevation_m": 430,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "triangle",
+   "name": "Triangle",
+   "x": 7640.1,
+   "z": 9472.1,
+   "y": 43.0,
+   "elevation_m": 430,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "mbizi",
+   "name": "Mbizi",
+   "x": 6253.2,
+   "z": 10786.4,
+   "y": 42.0,
+   "elevation_m": 420,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "rutenga",
+   "name": "Rutenga",
+   "x": 5020.4,
+   "z": 10155.5,
+   "y": 53.0,
+   "elevation_m": 530,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "thuli",
+   "name": "Thuli",
+   "x": -1040.8,
+   "z": 13099.4,
+   "y": 60.0,
+   "elevation_m": 600,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "makado",
+   "name": "Makado",
+   "x": 859.7,
+   "z": 11206.9,
+   "y": 80.0,
+   "elevation_m": 800,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "west_nicholson",
+   "name": "West Nicholson",
+   "x": -629.9,
+   "z": 9367.0,
+   "y": 85.0,
+   "elevation_m": 850,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "antelope_mine",
+   "name": "Antelope Mine",
+   "x": -4328.2,
+   "z": 8736.1,
+   "y": 95.0,
+   "elevation_m": 950,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "gwanda",
+   "name": "Gwanda",
+   "x": -2068.1,
+   "z": 8736.1,
+   "y": 98.0,
+   "elevation_m": 980,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "esigodini",
+   "name": "Esigodini",
+   "x": -2479.0,
+   "z": 5792.2,
+   "y": 118.0,
+   "elevation_m": 1180,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "plumtree",
+   "name": "Plumtree",
+   "x": -6588.3,
+   "z": 6791.1,
+   "y": 135.0,
+   "elevation_m": 1350,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "inyati",
+   "name": "Inyati",
+   "x": -2735.9,
+   "z": 3111.2,
+   "y": 130.0,
+   "elevation_m": 1300,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "eastnor",
+   "name": "Eastnor",
+   "x": -3814.6,
+   "z": 2270.1,
+   "y": 125.0,
+   "elevation_m": 1250,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "dete",
+   "name": "Dete",
+   "x": -11108.5,
+   "z": -1567.5,
+   "y": 107.0,
+   "elevation_m": 1070,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "dahlia",
+   "name": "Dahlia",
+   "x": -9567.6,
+   "z": -1988.1,
+   "y": 100.0,
+   "elevation_m": 1000,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "kamativi",
+   "name": "Kamativi",
+   "x": -10081.2,
+   "z": -2986.9,
+   "y": 85.0,
+   "elevation_m": 850,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "matetsi",
+   "name": "Matetsi",
+   "x": -14858.3,
+   "z": -3039.4,
+   "y": 90.0,
+   "elevation_m": 900,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "binga",
+   "name": "Binga",
+   "x": -8797.1,
+   "z": -6035.9,
+   "y": 50.0,
+   "elevation_m": 500,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "siabuwa",
+   "name": "Siabuwa",
+   "x": -5971.9,
+   "z": -6877.0,
+   "y": 55.0,
+   "elevation_m": 550,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "siyakobvu",
+   "name": "Siyakobvu",
+   "x": -4739.2,
+   "z": -8454.1,
+   "y": 60.0,
+   "elevation_m": 600,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "gokwe",
+   "name": "Gokwe",
+   "x": -2633.1,
+   "z": -3775.4,
+   "y": 120.0,
+   "elevation_m": 1200,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "redcliff",
+   "name": "Redcliff",
+   "x": 1270.7,
+   "z": 167.3,
+   "y": 120.0,
+   "elevation_m": 1200,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "shurugwi",
+   "name": "Shurugwi",
+   "x": 2041.2,
+   "z": 3111.2,
+   "y": 140.0,
+   "elevation_m": 1400,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "zave",
+   "name": "Zave",
+   "x": 2298.0,
+   "z": -7928.4,
+   "y": 130.0,
+   "elevation_m": 1300,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "kildonan",
+   "name": "Kildonan",
+   "x": 3530.8,
+   "z": -7402.7,
+   "y": 140.0,
+   "elevation_m": 1400,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "mhangura",
+   "name": "Mhangura",
+   "x": 1630.2,
+   "z": -9663.2,
+   "y": 120.0,
+   "elevation_m": 1200,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "kanyemba",
+   "name": "Kanyemba",
+   "x": 3582.1,
+   "z": -14604.8,
+   "y": 33.0,
+   "elevation_m": 330,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "muzarabani",
+   "name": "Muzarabani",
+   "x": 6355.9,
+   "z": -11608.3,
+   "y": 45.0,
+   "elevation_m": 450,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "centenary",
+   "name": "Centenary",
+   "x": 6766.8,
+   "z": -9978.6,
+   "y": 115.0,
+   "elevation_m": 1150,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "mount_darwin",
+   "name": "Mount Darwin",
+   "x": 9078.3,
+   "z": -9768.4,
+   "y": 96.0,
+   "elevation_m": 960,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "bindura",
+   "name": "Bindura",
+   "x": 7691.4,
+   "z": -7560.4,
+   "y": 107.0,
+   "elevation_m": 1070,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "shamva",
+   "name": "Shamva",
+   "x": 8718.7,
+   "z": -7455.3,
+   "y": 95.0,
+   "elevation_m": 950,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "glendale",
+   "name": "Glendale",
+   "x": 6715.5,
+   "z": -6719.3,
+   "y": 115.0,
+   "elevation_m": 1150,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "mutoko",
+   "name": "Mutoko",
+   "x": 11543.9,
+   "z": -6982.2,
+   "y": 110.0,
+   "elevation_m": 1100,
+   "tier": "town",
+   "biome": "middleveld"
   }
  ],
  "terrain_controls": [
-  {
-   "x": 13650.0,
-   "z": -3463.2,
-   "elevation_m": 2100,
-   "name": "Nyanga"
-  },
   {
    "x": 13860.0,
    "z": -1998.0,
    "elevation_m": 1900,
    "name": "Nyangani_south"
-  },
-  {
-   "x": 14154.0,
-   "z": 3552.0,
-   "elevation_m": 1800,
-   "name": "Chimanimani"
-  },
-  {
-   "x": 8190.0,
-   "z": 9013.2,
-   "elevation_m": 430,
-   "name": "Triangle"
   },
   {
    "x": 11760.0,
@@ -280,12 +732,6 @@
    "name": "Lake_Kariba"
   },
   {
-   "x": -9072.0,
-   "z": -6127.2,
-   "elevation_m": 500,
-   "name": "Binga"
-  },
-  {
    "x": 2100.0,
    "z": -14208.0,
    "elevation_m": 370,
@@ -298,12 +744,6 @@
    "name": "Northeast"
   },
   {
-   "x": -2394.0,
-   "z": -3552.0,
-   "elevation_m": 1200,
-   "name": "Gokwe"
-  },
-  {
    "x": -8400.0,
    "z": 7992.0,
    "elevation_m": 1100,
@@ -314,18 +754,6 @@
    "z": 3108.0,
    "elevation_m": 1050,
    "name": "Tsholotsho"
-  },
-  {
-   "x": -2100.0,
-   "z": 8613.6,
-   "elevation_m": 1000,
-   "name": "Gwanda"
-  },
-  {
-   "x": 5838.0,
-   "z": 88.8,
-   "elevation_m": 1450,
-   "name": "Chivhu"
   }
  ]
 }

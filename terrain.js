@@ -2,8 +2,11 @@ import * as THREE from 'three';
 // inverse-distance interpolation of the JSON elevations
 export function makeNatural(world){
   const pts=[...world.cities,...world.terrain_controls];
-  return (x,z)=>{let s=0,w=0;for(const p of pts){const k=1/(((p.x-x)**2+(p.z-z)**2)**1.5+1e6);s+=p.elevation_m*k;w+=k;}
+  const exact=(x,z)=>{let s=0,w=0;for(const p of pts){const k=1/(((p.x-x)**2+(p.z-z)**2)**1.5+1e6);s+=p.elevation_m*k;w+=k;}
     const e=s/w;return (e+Math.sin(x/260)*Math.cos(z/310)*Math.max(0,e-700)*.08)/world.meta.vertical_scale;};
+  const cache=new Map(),at=(i,j)=>{const k=i*10000+j;let h=cache.get(k);if(h===undefined)cache.set(k,h=exact(i*100,j*100));return h;};
+  return (x,z)=>{const i=Math.floor(x/100),j=Math.floor(z/100),u=x/100-i,v=z/100-j;
+    return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;};
 }
 const colour=m=>new THREE.Color(m<500?0x3f8f45:m<1000?0xc9cd62:m<1500?0xc79a52:m<1900?0x8d739c:0xeeeeee);
 function patch(w,h,sx,sz){
