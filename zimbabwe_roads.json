@@ -1,0 +1,347 @@
+{
+ "spline": "centripetal-catmull-rom",
+ "roads": [
+  {
+   "id": "harare-marondera",
+   "from": "harare",
+   "to": "marondera",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     7476.0,
+     -4351.2
+    ]
+   ]
+  },
+  {
+   "id": "marondera-rusape",
+   "from": "marondera",
+   "to": "rusape",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     9912.0,
+     -2886.0
+    ]
+   ]
+  },
+  {
+   "id": "rusape-mutare",
+   "from": "rusape",
+   "to": "mutare",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": [
+    [
+     11844.0,
+     -1065.6
+    ],
+    [
+     12684.0,
+     -444.0
+    ],
+    [
+     12978.0,
+     -266.4
+    ]
+   ]
+  },
+  {
+   "id": "mutare-forbes",
+   "from": "mutare",
+   "to": "forbes",
+   "class": "primary",
+   "lanes": 2,
+   "speed_limit": 60,
+   "waypoints": []
+  },
+  {
+   "id": "mutare-birchenough",
+   "from": "mutare",
+   "to": "birchenough",
+   "class": "primary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": [
+    [
+     12810.0,
+     976.8
+    ],
+    [
+     12264.0,
+     2664.0
+    ]
+   ]
+  },
+  {
+   "id": "birchenough-masvingo",
+   "from": "birchenough",
+   "to": "masvingo",
+   "class": "primary",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     9450.0,
+     4662.0
+    ],
+    [
+     7476.0,
+     4351.2
+    ]
+   ]
+  },
+  {
+   "id": "masvingo-beitbridge",
+   "from": "masvingo",
+   "to": "beitbridge",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     5250.0,
+     7192.8
+    ],
+    [
+     3780.0,
+     10212.0
+    ],
+    [
+     2940.0,
+     12432.0
+    ]
+   ]
+  },
+  {
+   "id": "masvingo-zvishavane",
+   "from": "masvingo",
+   "to": "zvishavane",
+   "class": "primary",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     3990.0,
+     5416.8
+    ]
+   ]
+  },
+  {
+   "id": "zvishavane-bulawayo",
+   "from": "zvishavane",
+   "to": "bulawayo",
+   "class": "primary",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     -210.0,
+     5994.0
+    ],
+    [
+     -2100.0,
+     5772.0
+    ]
+   ]
+  },
+  {
+   "id": "bulawayo-lupane",
+   "from": "bulawayo",
+   "to": "lupane",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     -5460.0,
+     2664.0
+    ]
+   ]
+  },
+  {
+   "id": "lupane-hwange",
+   "from": "lupane",
+   "to": "hwange",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     -9660.0,
+     -1198.8
+    ],
+    [
+     -10920.0,
+     -1642.8
+    ]
+   ]
+  },
+  {
+   "id": "hwange-vicfalls",
+   "from": "hwange",
+   "to": "vicfalls",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": [
+    [
+     -14070.0,
+     -3774.0
+    ]
+   ]
+  },
+  {
+   "id": "vicfalls-kazungula",
+   "from": "vicfalls",
+   "to": "kazungula",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 60,
+   "waypoints": []
+  },
+  {
+   "id": "harare-chegutu",
+   "from": "harare",
+   "to": "chegutu",
+   "class": "trunk",
+   "lanes": 4,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     4620.0,
+     -4528.8
+    ]
+   ]
+  },
+  {
+   "id": "chegutu-kadoma",
+   "from": "chegutu",
+   "to": "kadoma",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": []
+  },
+  {
+   "id": "kadoma-kwekwe",
+   "from": "kadoma",
+   "to": "kwekwe",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     1386.0,
+     -1554.0
+    ]
+   ]
+  },
+  {
+   "id": "kwekwe-gweru",
+   "from": "kwekwe",
+   "to": "gweru",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": []
+  },
+  {
+   "id": "gweru-bulawayo",
+   "from": "gweru",
+   "to": "bulawayo",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     -840.0,
+     3330.0
+    ],
+    [
+     -2520.0,
+     4218.0
+    ]
+   ]
+  },
+  {
+   "id": "harare-chinhoyi",
+   "from": "harare",
+   "to": "chinhoyi",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     4830.0,
+     -5994.0
+    ]
+   ]
+  },
+  {
+   "id": "chinhoyi-karoi",
+   "from": "chinhoyi",
+   "to": "karoi",
+   "class": "trunk",
+   "lanes": 2,
+   "speed_limit": 100,
+   "waypoints": [
+    [
+     1890.0,
+     -8658.0
+    ]
+   ]
+  },
+  {
+   "id": "karoi-makuti",
+   "from": "karoi",
+   "to": "makuti",
+   "class": "primary",
+   "lanes": 2,
+   "speed_limit": 80,
+   "waypoints": [
+    [
+     -210.0,
+     -10878.0
+    ]
+   ]
+  },
+  {
+   "id": "makuti-kariba",
+   "from": "makuti",
+   "to": "kariba",
+   "class": "secondary",
+   "lanes": 2,
+   "speed_limit": 60,
+   "waypoints": [
+    [
+     -1890.0,
+     -11544.0
+    ],
+    [
+     -2310.0,
+     -10878.0
+    ]
+   ]
+  },
+  {
+   "id": "makuti-chirundu",
+   "from": "makuti",
+   "to": "chirundu",
+   "class": "primary",
+   "lanes": 2,
+   "speed_limit": 60,
+   "waypoints": [
+    [
+     -1680.0,
+     -12520.8
+    ]
+   ]
+  }
+ ]
+}

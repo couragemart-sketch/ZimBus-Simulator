@@ -1,0 +1,331 @@
+{
+ "meta": {
+  "horizontal_scale": 25,
+  "vertical_scale": 10,
+  "units": "game metres; x=east, z=south; elevations approximate"
+ },
+ "cities": [
+  {
+   "id": "harare",
+   "name": "Harare",
+   "x": 6510.0,
+   "z": -5194.8,
+   "y": 149.0,
+   "elevation_m": 1490,
+   "tier": "capital",
+   "biome": "highveld"
+  },
+  {
+   "id": "marondera",
+   "name": "Marondera",
+   "x": 8610.0,
+   "z": -3596.4,
+   "y": 168.0,
+   "elevation_m": 1680,
+   "tier": "provincial",
+   "biome": "highveld"
+  },
+  {
+   "id": "rusape",
+   "name": "Rusape",
+   "x": 11046.0,
+   "z": -2086.8,
+   "y": 143.0,
+   "elevation_m": 1430,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "mutare",
+   "name": "Mutare",
+   "x": 13230.0,
+   "z": -133.2,
+   "y": 112.0,
+   "elevation_m": 1120,
+   "tier": "provincial",
+   "biome": "eastern"
+  },
+  {
+   "id": "forbes",
+   "name": "Forbes Border",
+   "x": 13524.0,
+   "z": -88.8,
+   "y": 100.0,
+   "elevation_m": 1000,
+   "tier": "border",
+   "biome": "eastern"
+  },
+  {
+   "id": "birchenough",
+   "name": "Birchenough Bridge",
+   "x": 11928.0,
+   "z": 4262.4,
+   "y": 52.0,
+   "elevation_m": 520,
+   "tier": "town",
+   "biome": "lowveld"
+  },
+  {
+   "id": "masvingo",
+   "name": "Masvingo",
+   "x": 5586.0,
+   "z": 4750.8,
+   "y": 109.0,
+   "elevation_m": 1090,
+   "tier": "provincial",
+   "biome": "middleveld"
+  },
+  {
+   "id": "beitbridge",
+   "name": "Beitbridge",
+   "x": 2100.0,
+   "z": 14252.4,
+   "y": 46.0,
+   "elevation_m": 460,
+   "tier": "border",
+   "biome": "lowveld"
+  },
+  {
+   "id": "zvishavane",
+   "name": "Zvishavane",
+   "x": 2268.0,
+   "z": 5905.2,
+   "y": 92.0,
+   "elevation_m": 920,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "bulawayo",
+   "name": "Bulawayo",
+   "x": -3864.0,
+   "z": 5106.0,
+   "y": 135.0,
+   "elevation_m": 1350,
+   "tier": "provincial",
+   "biome": "highveld"
+  },
+  {
+   "id": "lupane",
+   "name": "Lupane",
+   "x": -7098.0,
+   "z": -310.8,
+   "y": 100.0,
+   "elevation_m": 1000,
+   "tier": "provincial",
+   "biome": "middleveld"
+  },
+  {
+   "id": "hwange",
+   "name": "Hwange",
+   "x": -12600.0,
+   "z": -2797.2,
+   "y": 80.0,
+   "elevation_m": 800,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "vicfalls",
+   "name": "Victoria Falls",
+   "x": -15372.0,
+   "z": -4750.8,
+   "y": 90.0,
+   "elevation_m": 900,
+   "tier": "border",
+   "biome": "middleveld"
+  },
+  {
+   "id": "kazungula",
+   "name": "Kazungula Border",
+   "x": -17766.0,
+   "z": -5328.0,
+   "y": 93.0,
+   "elevation_m": 930,
+   "tier": "border",
+   "biome": "middleveld"
+  },
+  {
+   "id": "chegutu",
+   "name": "Chegutu",
+   "x": 2730.0,
+   "z": -3862.8,
+   "y": 118.0,
+   "elevation_m": 1180,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "kadoma",
+   "name": "Kadoma",
+   "x": 1764.0,
+   "z": -2930.4,
+   "y": 115.0,
+   "elevation_m": 1150,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "kwekwe",
+   "name": "Kwekwe",
+   "x": 1302.0,
+   "z": -355.2,
+   "y": 122.0,
+   "elevation_m": 1220,
+   "tier": "town",
+   "biome": "highveld"
+  },
+  {
+   "id": "gweru",
+   "name": "Gweru",
+   "x": 1344.0,
+   "z": 1998.0,
+   "y": 142.0,
+   "elevation_m": 1420,
+   "tier": "provincial",
+   "biome": "highveld"
+  },
+  {
+   "id": "chinhoyi",
+   "name": "Chinhoyi",
+   "x": 2940.0,
+   "z": -7281.6,
+   "y": 114.0,
+   "elevation_m": 1140,
+   "tier": "provincial",
+   "biome": "highveld"
+  },
+  {
+   "id": "karoi",
+   "name": "Karoi",
+   "x": 798.0,
+   "z": -9723.6,
+   "y": 134.0,
+   "elevation_m": 1340,
+   "tier": "town",
+   "biome": "middleveld"
+  },
+  {
+   "id": "makuti",
+   "name": "Makuti",
+   "x": -1050.0,
+   "z": -11943.6,
+   "y": 80.0,
+   "elevation_m": 800,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "kariba",
+   "name": "Kariba",
+   "x": -2940.0,
+   "z": -11011.2,
+   "y": 52.0,
+   "elevation_m": 520,
+   "tier": "town",
+   "biome": "valley"
+  },
+  {
+   "id": "chirundu",
+   "name": "Chirundu",
+   "x": -2730.0,
+   "z": -13142.4,
+   "y": 39.0,
+   "elevation_m": 390,
+   "tier": "border",
+   "biome": "valley"
+  }
+ ],
+ "terrain_controls": [
+  {
+   "x": 13650.0,
+   "z": -3463.2,
+   "elevation_m": 2100,
+   "name": "Nyanga"
+  },
+  {
+   "x": 13860.0,
+   "z": -1998.0,
+   "elevation_m": 1900,
+   "name": "Nyangani_south"
+  },
+  {
+   "x": 14154.0,
+   "z": 3552.0,
+   "elevation_m": 1800,
+   "name": "Chimanimani"
+  },
+  {
+   "x": 8190.0,
+   "z": 9013.2,
+   "elevation_m": 430,
+   "name": "Triangle"
+  },
+  {
+   "x": 11760.0,
+   "z": 6660.0,
+   "elevation_m": 420,
+   "name": "Save_valley"
+  },
+  {
+   "x": 8400.0,
+   "z": 12432.0,
+   "elevation_m": 350,
+   "name": "Southeast"
+  },
+  {
+   "x": -5460.0,
+   "z": -9324.0,
+   "elevation_m": 480,
+   "name": "Lake_Kariba"
+  },
+  {
+   "x": -9072.0,
+   "z": -6127.2,
+   "elevation_m": 500,
+   "name": "Binga"
+  },
+  {
+   "x": 2100.0,
+   "z": -14208.0,
+   "elevation_m": 370,
+   "name": "Zambezi_east"
+  },
+  {
+   "x": 9660.0,
+   "z": -11100.0,
+   "elevation_m": 700,
+   "name": "Northeast"
+  },
+  {
+   "x": -2394.0,
+   "z": -3552.0,
+   "elevation_m": 1200,
+   "name": "Gokwe"
+  },
+  {
+   "x": -8400.0,
+   "z": 7992.0,
+   "elevation_m": 1100,
+   "name": "Southwest"
+  },
+  {
+   "x": -10500.0,
+   "z": 3108.0,
+   "elevation_m": 1050,
+   "name": "Tsholotsho"
+  },
+  {
+   "x": -2100.0,
+   "z": 8613.6,
+   "elevation_m": 1000,
+   "name": "Gwanda"
+  },
+  {
+   "x": 5838.0,
+   "z": 88.8,
+   "elevation_m": 1450,
+   "name": "Chivhu"
+  }
+ ]
+}
