@@ -1,6 +1,6 @@
 # Zim Bus Simulator, phase 1
 
-Run: `python3 -m http.server` then open http://localhost:8000 (or enable GitHub Pages). Opening index.html as a file will not work. Three.js loads from jsDelivr, so you need a connection.
+Build: GitHub Actions makes the APK; build.mjs arranges the files, so they can all sit at the top level of the repo.
 
 Controls: W A S D or arrows, or the on-screen buttons. Autodrive follows the selected route.
 
