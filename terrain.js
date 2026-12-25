@@ -14,19 +14,19 @@ function patch(w,h,sx,sz){
   g.setAttribute('color',new THREE.Float32BufferAttribute(g.attributes.position.count*3,3));
   return new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
 }
-function shape(mesh,cx,cz,height,scale,drop){
+function shape(mesh,cx,cz,height,scale,drop,paint){
   const p=mesh.geometry.attributes.position,c=mesh.geometry.attributes.color;
   mesh.position.set(cx,0,cz);
-  for(let i=0;i<p.count;i++){const x=p.getX(i)+cx,z=p.getZ(i)+cz,h=height(x,z),k=colour(h*scale);
+  for(let i=0;i<p.count;i++){const x=p.getX(i)+cx,z=p.getZ(i)+cz,h=height(x,z),k=paint?paint(x,z):colour(h*scale);
     p.setY(i,h-drop(x,z));c.setXYZ(i,k.r,k.g,k.b);}
   p.needsUpdate=c.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingSphere();
 }
-export function makeTerrain(scene,natural,ground,scale){
+export function makeTerrain(scene,natural,ground,scale,paint){
   const far=patch(40000,36000,200,180),near=patch(1600,1600,200,200);scene.add(far,near);
   let cx=1e9,cz=1e9;
   return (x,z)=>{ // rebuild the detailed patch as the bus moves
     if(Math.hypot(x-cx,z-cz)<350)return;cx=x;cz=z;
-    shape(near,cx,cz,ground,scale,()=>0);
-    shape(far,0,0,natural,scale,(a,b)=>Math.abs(a-cx)<1000&&Math.abs(b-cz)<1000?80:8);
+    shape(near,cx,cz,ground,scale,()=>0,paint);
+    shape(far,0,0,natural,scale,(a,b)=>Math.abs(a-cx)<1000&&Math.abs(b-cz)<1000?80:8,paint);
   };
 }
