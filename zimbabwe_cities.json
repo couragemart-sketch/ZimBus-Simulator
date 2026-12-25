@@ -704,6 +704,16 @@
    "elevation_m": 1100,
    "tier": "town",
    "biome": "middleveld"
+  },
+  {
+   "id": "wengezi",
+   "name": "Wengezi",
+   "x": 12796,
+   "z": 2074,
+   "y": 95.0,
+   "elevation_m": 950,
+   "tier": "town",
+   "biome": "eastern"
   }
  ],
  "terrain_controls": [
