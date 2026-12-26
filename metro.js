@@ -57,6 +57,16 @@ export function buildMetro(scene,data,roads,cities,ground){
       town.districts.push({pos:[u,v],r:80,type:name=='Capital District'?'tower':i%3?'house':'shop'});
     });
   }
+  // Bulawayo flyover: Lupane <-> Gweru passes over the roundabout, which stays at ground level
+  let fly=null;{const c=cities.find(o=>o.id=='bulawayo'),leg=id=>{const r=roads.find(r=>(r.from==c.id&&r.to==id)||(r.to==c.id&&r.from==id));
+      return r&&(r.from==c.id?r.pts:[...r.pts].reverse());};
+    const A=leg('lupane'),B=leg('gweru');
+    if(A&&B){const at=(pts,d)=>pts.find(p=>dist(p,c)>d)||pts[pts.length-1],flat=p=>V(p.x,p.z);
+      const a=flat(at(A,240)),b=flat(at(B,240)),a2=flat(at(A,160)),b2=flat(at(B,160)),mid=V(c.x,c.z);
+      const inward=(p,q)=>p.clone().add(q.clone().sub(p).setLength(14));
+      const line=sample([a,inward(a2,b2),mid.clone().add(a2.clone().add(b2).multiplyScalar(.5).sub(mid).setLength(18)),inward(b2,a2),b]),L=(line.length-1)*4;
+      const pts=way(`${c.name} Flyover`,line,(p,f)=>.5+8*THREE.MathUtils.smoothstep(Math.min(f,1-f)*L,30,160));
+      fly={centre:c,legs:['lupane','gweru'],pts,reach:dist(a,c)};}}
   // meshes
   const mat=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
   const concrete=mat(0xb4b1a8),earth=mat(0x9a7a55),rails=mat(0xd5d8da),pillars=[];
@@ -85,7 +95,7 @@ export function buildMetro(scene,data,roads,cities,ground){
   const surface=(x,z,y)=>{let h=ground(x,z),best=25;const I=Math.floor(x/20),J=Math.floor(z/20);
     for(let u=I-1;u<=I+1;u++)for(let v=J-1;v<=J+1;v++)for(const p of cell.get(u+','+v)||[]){const d=(p.x-x)**2+(p.z-z)**2;if(d<best&&p.y<y+1.6&&p.y>h-.5){best=d;h=Math.max(ground(x,z),p.y);}}
     return h;};
-  return {ways,surface};
+  return {ways,surface,fly};
 }
 export function makeSigns(lines,cities){
   const nice=id=>cities.find(c=>c.id==id)?.name||id,cell=new Map();

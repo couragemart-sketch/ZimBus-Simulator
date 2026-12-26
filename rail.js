@@ -4,7 +4,7 @@ import {sign as board} from '../signs/signs.js';
 const LINES=[['Eastern Line','forbes mutare nyazura rusape marondera harare'],['Midlands Line','harare chegutu kadoma kwekwe redcliff gweru bulawayo'],
 ['Falls Line','bulawayo lupane dete hwange matetsi vicfalls'],['Great Dyke Mining Line','harare chinhoyi mhangura'],['Lowveld Line','gweru mvuma masvingo triangle chiredzi rutenga beitbridge'],
 ['Southern Line','bulawayo esigodini gwanda west_nicholson rutenga'],['Mazowe Industrial Line','harare glendale bindura shamva'],['Tin Mine Branch','dete kamativi'],['Asbestos Branch','gweru shurugwi zvishavane']];
-const METRO={mutare:260,harare:400,bulawayo:380,gweru:220,vicfalls:200};
+const METRO={mutare:260,harare:400,gweru:220,vicfalls:200};
 export function buildRail(scene,cities,ground,plan){
   const by=Object.fromEntries(cities.map(c=>[c.id,c])),lines=[],trains=[],stations=new Set();
   const lines0=[];const flat=(c,m=THREE.MeshLambertMaterial)=>new m({color:c,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3});
@@ -17,10 +17,10 @@ export function buildRail(scene,cities,ground,plan){
   const clear=pts=>pts.forEach(p=>{for(const c of cities){const R=(c.radius??22)+16,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz);
     if(d<R){const x=d>.5?dx/d:-.78,z=d>.5?dz/d:-.62;p.x=c.x+x*R;p.z=c.z+z*R;}}});
   const path=list=>{const c=new THREE.CatmullRomCurve3(list,false,'centripetal');c.arcLengthDivisions=2000;const pts=c.getSpacedPoints(Math.ceil(c.getLength()/8));
-    clear(pts);for(let n=0;n<3;n++){for(let i=1;i<pts.length-1;i++)pts[i].lerp(pts[i-1].clone().add(pts[i+1]).multiplyScalar(.5),.5);clear(pts);}return pts;};
+    clear(pts);for(let n=0;n<25;n++){for(let i=1;i<pts.length-1;i++)pts[i].lerp(pts[i-1].clone().add(pts[i+1]).multiplyScalar(.5),.5);clear(pts);}return pts;};
   const ballast=flat(0x77726a),steel=flat(0xb8bec4),ties=[];
   for(const [name,ids] of LINES){
-    const s=ids.split(' ').filter(i=>by[i]).map(i=>by[i]);if(s.length<2)continue;
+    const s=ids.split(' ').filter(i=>by[i]&&i!='bulawayo').map(i=>by[i]);if(s.length<2)continue;
     lines0.push({name,s,pts:path(s.map(c=>new THREE.Vector3(c.x-45,0,c.z-35))),half:3});
   }
   const crossings=plan(lines0);

@@ -34,7 +34,12 @@ buildJunctions(scene,sites);const spurs=buildSpurs(scene,roads,world.cities,grou
 buildWater(scene,water,ground);
 const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale,(x,z)=>groundColour(climate.vegAt(x,z))),metro=buildMetro(scene,{mutare,harare,bulawayo,gweru,vicfalls:falls},roads,world.cities,ground),towns=buildTowns(scene,[mutare,harare,bulawayo,gweru,falls,...makeTowns(world.cities,roads)],ground,[...roads,...metro.ways,...rail.lines,...spurs,...sites.filter(q=>q.round).map(q=>({half:q.R+6,pts:[q.c]}))]),plant=buildVegetation(scene,climate,ground,[...roads,...metro.ways,...rail.lines,...spurs,...towns.obstacles],water),bus=makeBus(scene),keys={};
 let sel;
-const select=()=>{sel=route(roads,$('from').value,$('to').value);sel.path=roundPath(sel.path,sites);bus.auto=null;describe(sel,world.meta);drawMap($('map'),roads,world.cities,sel,null,water.water);};
+// send Lupane <-> Gweru routes over the flyover
+const takeFlyover=(s,path)=>{const f=metro.fly;if(!f||!f.legs.every(id=>s.legs.some(l=>(l.r.from==id&&l.r.to=='bulawayo')||(l.r.to==id&&l.r.from=='bulawayo'))))return path;
+  const near=p=>Math.hypot(p.x-f.centre.x,p.z-f.centre.z)<f.reach;const i=path.findIndex(near);if(i<0)return path;let j=i;while(j+1<path.length&&near(path[j+1]))j++;
+  const first=f.pts[0],last=f.pts[f.pts.length-1],p=path[i],deck=p.distanceTo(first)<p.distanceTo(last)?f.pts:[...f.pts].reverse();
+  return [...path.slice(0,i),...deck,...path.slice(j+1)];};
+const select=()=>{sel=route(roads,$('from').value,$('to').value);sel.path=takeFlyover(sel,roundPath(sel.path,sites));bus.auto=null;describe(sel,world.meta);drawMap($('map'),roads,world.cities,sel,null,water.water);};
 for(const id of['from','to']){for(const c of [...world.cities].sort((a,b)=>a.name.localeCompare(b.name)))$(id).add(new Option(c.name,c.id));$(id).onchange=select;}
 $('from').value='harare';$('to').value='mutare';select();
 const start=()=>{if(!sel.path.length)return;bus.place(sel.path[0],sel.path[3]);$('menu').className='panel off';};
