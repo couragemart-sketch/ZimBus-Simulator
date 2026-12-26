@@ -1,4 +1,4 @@
-import {lanePaint} from '../roads/roadSurface.js';
+import {lanePaint,asphalt} from '../roads/roadSurface.js';
 import * as THREE from 'three';
 import {sign} from '../signs/signs.js';
 // Draws every town. Layout is computed once; meshes exist only while the bus is nearby.
@@ -42,11 +42,16 @@ export function buildTowns(scene,towns,ground,roads){
     const roadside=(text,s,i,bg)=>{const a=s.pts[i],b=s.pts[i+1]||a,h=Math.atan2(b.x-a.x,b.z-a.z),x=a.x-Math.cos(h)*5.5,z=a.z+Math.sin(h)*5.5;
       if(roads.every(r=>r.pts.every(p=>Math.hypot(p.x-x,p.z-z)>r.half+3)))sign(g,text,x,ground(x,z),z,h,{w:4.5,up:2.2,bg});};
     for(const s of t.lines){
-      const pos=[],idx=[],n=s.pts.length;
+      const pos=[],idx=[],n=s.pts.length,me=t.lines.indexOf(s),top=j=>j%7*100+j;
+      // no lane lines where a street drawn above this one crosses it
+      const hide=s.pts.map(p=>t.lines.some((o,j)=>top(j)>top(me)&&o.pts.some(q=>Math.abs(q.x-p.x)<7&&Math.abs(q.z-p.z)<7)));
+      const runs=[[],[]];
       s.pts.forEach((p,i)=>{const u=s.pts[Math.max(0,i-1)],v=s.pts[Math.min(n-1,i+1)],l=Math.hypot(v.x-u.x,v.z-u.z)||1,nx=-(v.z-u.z)/l,nz=(v.x-u.x)/l;
         for(const k of[-1,1]){const x=p.x+nx*3*k,z=p.z+nz*3*k;pos.push(x,ground(x,z)+.3+t.lines.indexOf(s)%7*.012,z);}
-        if(i){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}});
-      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);g.add(new THREE.Mesh(geo,lanePaint(geo,s.name?'aging':'patched')));
+        if(i){const a=i*2;runs[hide[i]||hide[i-1]?1:0].push(a-2,a-1,a,a-1,a+1,a);}});
+      idx.push(...runs[0],...runs[1]);
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);const plain=asphalt(geo,s.name?'aging':'patched'),marked=lanePaint(geo,s.name?'aging':'patched');
+      geo.addGroup(0,runs[0].length,0);geo.addGroup(runs[0].length,runs[1].length,1);g.add(new THREE.Mesh(geo,[marked,plain]));
       if(s.name)roadside(s.name,s,Math.min(2,n-2),'#10543a');
     }
     for(const p of t.places){let best,k=0,d=1e9;for(const s of t.lines)s.pts.forEach((q,i)=>{const e=Math.hypot(q.x-p.pos[0],q.z-p.pos[1]);if(e<d){d=e;best=s;k=i;}});
