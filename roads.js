@@ -28,7 +28,7 @@ export function buildRoads(data, cities, natural){
       const e=Math.hypot(s.p.x-x,s.p.z-z)-s.half;if(e<d){d=e;best=s.p;}}
     const h=natural(x,z);if(!best||d>50)return h;
     const t=THREE.MathUtils.smoothstep(d,15,50);
-    return ((best.base??best.y)-.6)*(1-t)+h*t;
+    return (best.y-.6)*(1-t)+h*t;
   }
   function meshes(){
     return roads.map(r=>{

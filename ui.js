@@ -9,13 +9,12 @@ export function route(roads,from,to){ // Dijkstra
   const legs=[];for(let c=to;prev[c];c=prev[c].u)legs.unshift({r:prev[c].r,rev:prev[c].r.to==prev[c].u});
   return {legs,length:dist[to]||0,path:legs.flatMap(l=>l.rev?[...l.r.pts].reverse():l.r.pts)};
 }
-export function drawMap(cv,roads,cities,sel,bus,water=[]){
+export function drawMap(cv,roads,cities,sel,bus){
   const g=cv.getContext('2d'),xs=cities.map(c=>c.x),zs=cities.map(c=>c.z);
   const x0=Math.min(...xs),z0=Math.min(...zs),k=Math.min((cv.width-12)/(Math.max(...xs)-x0),(cv.height-12)/(Math.max(...zs)-z0));
   const P=p=>[6+(p.x-x0)*k,6+(p.z-z0)*k];
   const line=(pts,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();pts.forEach(p=>g.lineTo(...P(p)));g.stroke();};
   g.clearRect(0,0,cv.width,cv.height);
-  water.forEach(w=>line(w.points.map(([x,z])=>({x,z})),w.color||'#4aa3ff',w.type=='lake'?4:1));
   roads.forEach(r=>line(r.pts,'#9fc5b0',1.5));
   if(sel.path.length)line(sel.path,'#f2c12e',4);
   g.fillStyle='#fff';cities.forEach(c=>{const[a,b]=P(c);g.fillRect(a-2,b-2,4,4);});
