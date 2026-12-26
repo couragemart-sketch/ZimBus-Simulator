@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {sign} from '../signs/signs.js';
 // Ring roads, interchanges, bus stops, extra suburbs and on-screen road/river names.
 const CITY={mutare:{R:300,outer:580,clover:true,names:['Capital District','Diplomatic Hills','Sakura Gardens','Bvumba View','Dangamvura','Yeovil','Greenside','Palmerston']},
 harare:{R:520,clover:true,names:['Borrowdale','Mbare','Highfield','Budiriro','Greendale','Mabelreign']},
@@ -34,11 +35,12 @@ export function buildMetro(scene,data,roads,cities,ground){
       X.forEach((x,i)=>{
         const at=(u,v)=>V(x.p.x+x.t.x*u+x.n.x*v,x.p.z+x.t.z*u+x.n.z*v),name=`${title} ${label==='Ring Road'?'':'Outer '}Interchange ${i+1}`;
         for(const su of[-1,1])for(const sv of[-1,1]){
-          way(name,sample([at(su*95,sv*(x.half+2)),at(su*65,sv*14),at(su*22,sv*30),at(su*6,sv*52)]),(p,f)=>7*f*f*(3-2*f));
+          way(name,sample([at(su*95,sv*(x.half-1.5)),at(su*65,sv*14),at(su*22,sv*30),at(su*6,sv*52)]),(p,f)=>7*f*f*(3-2*f));
           if(clover&&su==sv){const loop=[];for(let k=0;k<=18;k++){const q=-Math.PI/2+k/18*Math.PI*1.5;loop.push(at(su*(26+26*Math.cos(q)),sv*(26+26*Math.sin(q))));}
             way(name+' Loop',sample(loop),(p,f)=>7*f);}
         }
-        data[id].places.push({name,pos:[Math.round(x.p.x),Math.round(x.p.z)]});
+        const h=Math.atan2(x.t.x,x.t.z);
+        for(const d of[-135,135]){const g=at(d,0);sign(scene,name,g.x,ground(g.x,g.z)+.6,g.z,d<0?h:h+Math.PI,{w:x.half*2,up:6.2,span:x.half+2});}
       });
       // bus stops along the ring
       const w=ways.find(w=>w.name==`${title} ${label}`);
@@ -56,13 +58,19 @@ export function buildMetro(scene,data,roads,cities,ground){
   }
   // meshes
   const mat=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
-  const tar=mat(0x3b3e45),pillars=[];
+  const tar=mat(0x3b3e45),concrete=mat(0xb4b1a8),earth=mat(0x9a7a55),rails=mat(0xd5d8da),pillars=[];
+  const wall=(edge,top,bottom,m)=>{const pos=[],idx=[];edge.forEach((e,i)=>{pos.push(e.x,e.y+top,e.z,e.x,bottom(e),e.z);
+      if(i&&e.on&&edge[i-1].on){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}});
+    if(!idx.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,m));};
   for(const w of ways){const pos=[],idx=[],n=w.pts.length;
     w.pts.forEach((p,i)=>{const u=w.pts[Math.max(0,i-1)],v=w.pts[Math.min(n-1,i+1)],l=Math.hypot(v.x-u.x,v.z-u.z)||1,nx=-(v.z-u.z)/l,nz=(v.x-u.x)/l;
       for(const k of[-1,1])pos.push(p.x+nx*w.half*k,p.y,p.z+nz*w.half*k);
       if(i){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}
       if(i%6==0&&w.lift[i]>3&&roads.every(r=>r.pts.every(q=>Math.abs(q.x-p.x)>r.half+3||Math.abs(q.z-p.z)>r.half+3)))pillars.push([p,w.lift[i]]);});
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,tar));}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,tar));
+    for(const k of[0,1]){const edge=w.pts.map((p,i)=>{const j=(i*2+k)*3,lift=w.lift[i];return {x:pos[j],y:pos[j+1],z:pos[j+2],lift,on:true};});
+      const pick=f=>edge.map(e=>({...e,on:f(e.lift)}));
+      wall(pick(l=>l>.5&&l<=3.5),0,e=>ground(e.x,e.z),earth);wall(pick(l=>l>3.5),0,e=>e.y-1,concrete);wall(pick(l=>l>1.2),1,e=>e.y+.55,rails);}}
   const many=(geo,color,list,put)=>{const m=new THREE.InstancedMesh(geo,mat(color),list.length),o=new THREE.Object3D();m.frustumCulled=false;
     list.forEach((e,i)=>{o.scale.set(1,1,1);o.rotation.set(0,0,0);put(o,e);o.updateMatrix();m.setMatrixAt(i,o.matrix);});scene.add(m);};
   many(new THREE.BoxGeometry(1.4,1,1.4),0xb8b8b8,pillars,(o,[p,h])=>{o.position.set(p.x,p.y-h/2,p.z);o.scale.y=h;});

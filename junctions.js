@@ -1,23 +1,40 @@
 import * as THREE from 'three';
-// Asphalt aprons where highways meet or cross, with a painted mini-roundabout at 3+ way junctions.
-export function buildJunctions(scene,roads,cities){
-  const mat=(c,o)=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:o});
-  const tar=mat(0x33353a,-3),white=mat(0xf2f2f2,-4),green=mat(0x4f7d3a,-5),sites=[];
-  const disc=(x,y,z,r,m,inner=0)=>{const g=inner?new THREE.RingGeometry(inner,r,40):new THREE.CircleGeometry(r,40);
-    const d=new THREE.Mesh(g,m);d.rotation.x=-Math.PI/2;d.position.set(x,y,z);scene.add(d);};
-  for(const c of cities){
-    const at=roads.filter(r=>r.from==c.id||r.to==c.id);if(at.length<2)continue;
-    const half=Math.max(...at.map(r=>r.half)),R=half+(at.length>2?9:3);
-    disc(c.x,c.y+.22,c.z,R,tar);sites.push([c.x,c.z]);
-    if(at.length>2){disc(c.x,c.y+.24,c.z,R-1,white,R-1.6);disc(c.x,c.y+.24,c.z,4.6,white,4);disc(c.x,c.y+.25,c.z,4,green);}
+import {box,sign} from '../signs/signs.js';
+// Parameterised clockwise roundabout (left-hand traffic) for every 3+ way junction, aprons elsewhere.
+// Override per town in zimbabwe_cities.json: "junctionType":"apron"|"roundabout", "radius":22
+export const sitesFor=(roads,cities)=>cities.map(c=>{const legs=roads.filter(r=>r.from==c.id||r.to==c.id);
+  return {c,legs,R:c.radius??22,round:(c.junctionType??(legs.length>2||c.id=='lupane'?'roundabout':'apron'))=='roundabout'};}).filter(s=>s.legs.length>1);
+// autodrive goes round the island instead of over it
+export function roundPath(path,sites){
+  let out=path;
+  for(const {c,R,round} of sites){if(!round)continue;const r=R*.72,next=[];
+    for(let i=0;i<out.length;i++){
+      if(Math.hypot(out[i].x-c.x,out[i].z-c.z)>=r){next.push(out[i]);continue;}
+      const first=out[i];while(i+1<out.length&&Math.hypot(out[i+1].x-c.x,out[i+1].z-c.z)<r)i++;
+      const a=Math.atan2(first.z-c.z,first.x-c.x),last=out[i];let b=Math.atan2(last.z-c.z,last.x-c.x);
+      const turn=(b-a+Math.PI*4)%(Math.PI*2),n=Math.max(2,Math.ceil(turn*r/8));
+      for(let k=0;k<=n;k++){const t=a+turn*k/n;next.push(first.clone().set(c.x+Math.cos(t)*r,c.y,c.z+Math.sin(t)*r));}}
+    out=next;}
+  return out;
+}
+export function buildJunctions(scene,sites){
+  const flat=(color,o)=>new THREE.MeshLambertMaterial({color,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:o});
+  const tar=flat(0x3a3c41,-3),white=flat(0xeeeade,-5),apron=flat(0x9a6b55,-4),grass=flat(0x4f7d3a,-4),kerb=flat(0xd8d8d2,-4),chevron=flat(0xf2c12e,0);
+  const add=(geo,m,x,y,z,flatten=true)=>{const d=new THREE.Mesh(geo,m);if(flatten)d.rotation.x=-Math.PI/2;d.position.set(x,y,z);scene.add(d);};
+  for(const {c,legs,R,round} of sites){
+    const y=c.y+.24,half=Math.max(...legs.map(r=>r.half));
+    if(!round){add(new THREE.CircleGeometry(half+3,32),tar,c.x,y,c.z);continue;}
+    add(new THREE.CircleGeometry(R,48),tar,c.x,y,c.z);add(new THREE.RingGeometry(R-.9,R-.5,48),white,c.x,y+.03,c.z);
+    add(new THREE.RingGeometry(R*.36,R*.5,48),apron,c.x,y+.04,c.z);
+    add(new THREE.CylinderGeometry(R*.36,R*.37,.6,40),kerb,c.x,y+.3,c.z,false);add(new THREE.CylinderGeometry(R*.3,R*.33,.5,32),grass,c.x,y+.8,c.z,false);
+    for(let k=0;k<12;k++){const a=k*Math.PI/6,g=box(scene,1.4,.7,.2,c.x+Math.cos(a)*R*.34,y+.95,c.z+Math.sin(a)*R*.34,chevron);g.rotation.y=-a+Math.PI/2;}
+    for(const r of legs){const pts=r.from==c.id?r.pts:[...r.pts].reverse(),i=pts.findIndex(p=>Math.hypot(p.x-c.x,p.z-c.z)>R+1);if(i<0)continue;
+      const p=pts[i],l=Math.hypot(p.x-c.x,p.z-c.z),ux=(p.x-c.x)/l,uz=(p.z-c.z)/l,at=(d,s)=>[c.x+ux*d-uz*s,c.z+uz*d+ux*s],yaw=Math.atan2(ux,uz);
+      // splitter wedge (painted, so buses can never snag on it) and yield dashes on the entry half
+      const tri=new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(-1.3,-.1),new THREE.Vector2(0,10),new THREE.Vector2(1.3,-.1)]);
+      const w=new THREE.Mesh(new THREE.ShapeGeometry(tri),white);w.rotation.set(Math.PI/2,0,-yaw);const [wx,wz]=at(R-.5,0);w.position.set(wx,y+.06,wz);scene.add(w);
+      for(let s=.8;s<r.half;s+=1.4){const [x,z]=at(R+.6,s);box(scene,.9,.04,.5,x,p.y+.22,z,white).rotation.y=yaw;}
+      const [sx,sz]=at(R+9,r.half+3.5);sign(scene,`${c.name} Roundabout`,sx,p.y-.4,sz,yaw+Math.PI,{w:6});
+    }
   }
-  const cell=new Map(),side=(a,b,p)=>Math.sign((b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x));
-  roads.forEach((r,id)=>r.pts.forEach((p,i)=>{if(!i)return;const a=r.pts[i-1],k=Math.floor(p.x/30)+','+Math.floor(p.z/30);
-    const I=Math.floor(p.x/30),J=Math.floor(p.z/30);
-    for(let u=I-1;u<=I+1;u++)for(let v=J-1;v<=J+1;v++)for(const s of cell.get(u+','+v)||[])
-      if(s.id!=id&&side(a,p,s.a)!=side(a,p,s.b)&&side(s.a,s.b,a)!=side(s.a,s.b,p)&&sites.every(q=>Math.hypot(q[0]-p.x,q[1]-p.z)>60)){
-        sites.push([p.x,p.z]);disc(p.x,Math.max(p.y,s.b.y)+.22,p.z,Math.max(r.half,s.half)+4,tar);}
-    (cell.get(k)||cell.set(k,[]).get(k)).push({id,a,b:p,half:r.half});
-  }));
-  return sites.length;
 }

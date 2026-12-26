@@ -49,16 +49,10 @@ export function buildRoadSurface(scene,roads,cities){
         const i=from+dir*n;if(!pts[i+dir])continue;const p=pts[i],h=Math.atan2(p.x-pts[i+dir].x,p.z-pts[i+dir].z),s=off*half/2;
         place([{x:p.x+Math.cos(h)*s,z:p.z-Math.sin(h)*s,y:p.y+.2,h:h+Math.PI,w,l}],D[kind]);}}
   }
-  let last=null,preview=null;
+  let last=null;
   return {
     bump(p,speed,onRoadBump){const I=Math.floor(p.x/20),J=Math.floor(p.z/20);
       for(let u=I-1;u<=I+1;u++)for(let v=J-1;v<=J+1;v++)for(const d of holes.get(u+','+v)||[])
-        if(Math.hypot(d.x-p.x,d.z-p.z)<d.w/2+1&&Math.abs(p.y-d.y)<2){if(d!==last&&Math.abs(speed)>2){last=d;onRoadBump(Math.min(1,d.w/2*Math.abs(speed)/20));}return;}},
-    togglePreview(bus,h){
-      if(preview){preview.forEach(m=>{scene.remove(m);m.geometry.dispose();});preview=null;return;}
-      const f={x:Math.sin(h),z:Math.cos(h)},n={x:f.z,z:-f.x};
-      preview=['new','aging','patched','degraded'].map((condition,k)=>{const s=(1.5-k)*15,pts=[...Array(9)].map((_,i)=>({x:bus.x+f.x*(12+i*8)+n.x*s,y:bus.y+.6,z:bus.z+f.z*(12+i*8)+n.z*s}));
-        return ribbon(pts,Array(9).fill(0),pts.map((_,i)=>i*8),0,8,5,1.5,material({lanes:2,condition,markingStyle:condition=='degraded'?'faded':'highway_dashed',shoulder:'gravel',half:5,city:false}));});
-    }
+        if(Math.hypot(d.x-p.x,d.z-p.z)<d.w/2+1&&Math.abs(p.y-d.y)<2){if(d!==last&&Math.abs(speed)>2){last=d;onRoadBump(Math.min(1,d.w/2*Math.abs(speed)/20));}return;}}
   };
 }
