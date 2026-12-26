@@ -15,7 +15,7 @@ export function drawMap(cv,roads,cities,sel,bus,water=[]){
   const P=p=>[6+(p.x-x0)*k,6+(p.z-z0)*k];
   const line=(pts,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();pts.forEach(p=>g.lineTo(...P(p)));g.stroke();};
   g.clearRect(0,0,cv.width,cv.height);
-  water.forEach(w=>line(w.points.map(([x,z])=>({x,z})),'#4aa3ff',w.type=='lake'?4:1));
+  water.forEach(w=>line(w.points.map(([x,z])=>({x,z})),w.color||'#4aa3ff',w.type=='lake'?4:1));
   roads.forEach(r=>line(r.pts,'#9fc5b0',1.5));
   if(sel.path.length)line(sel.path,'#f2c12e',4);
   g.fillStyle='#fff';cities.forEach(c=>{const[a,b]=P(c);g.fillRect(a-2,b-2,4,4);});
