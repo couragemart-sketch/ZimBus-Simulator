@@ -4,7 +4,7 @@ import {makeNatural,makeTerrain} from './terrain/terrain.js';
 import {buildCities} from './cities/cities.js';
 import {buildWater} from './water/water.js';
 import {makeClimate} from './climate/climate.js';
-import {buildVegetation,groundColour} from './vegetation/vegetation.js';
+import {buildVegetation,makeZones,makeDebug} from './vegetation/vegetation.js';
 import {buildTowns} from './mutare/mutare.js';
 import {makeTowns} from './towns/towns.js';
 import {buildJunctions,sitesFor,roundPath} from './junctions/junctions.js';
@@ -19,6 +19,7 @@ const [world,net]=await Promise.all([load('zimbabwe_cities'),load('zimbabwe_road
 const water=await load('zimbabwe_water');
 const mutare=await load('zimbabwe_mutare'),harare=await load('zimbabwe_harare'),bulawayo=await load('zimbabwe_bulawayo'),gweru=await load('zimbabwe_gweru'),falls=await load('zimbabwe_vicfalls');
 const climate=makeClimate(await load('zimbabwe_vegetation'),await load('zimbabwe_rainfall'));
+const vegCfg=await load('zimbabwe_vegetation_config'),zones=makeZones(await load('zimbabwe_vegetation'),await load('zimbabwe_rainfall'),vegCfg);
 const natural=makeNatural(world),{roads,ground}=buildRoads(net,world.cities,natural);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9cc3de);scene.fog=new THREE.Fog(0x9cc3de,900,6000);
 const cam=new THREE.PerspectiveCamera(65,1,1,9000),gl=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true});
@@ -32,7 +33,7 @@ const rail=buildRail(scene,world.cities,ground,lines=>planCrossings(roads,lines,
 const surfaceFx=buildRoadSurface(scene,roads,world.cities);let jolt=0,joltV=0;
 buildJunctions(scene,sites);const spurs=buildSpurs(scene,roads,world.cities,ground);
 buildWater(scene,water,ground);
-const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale,(x,z)=>groundColour(climate.vegAt(x,z))),metro=buildMetro(scene,{mutare,harare,bulawayo,gweru,vicfalls:falls},roads,world.cities,ground),towns=buildTowns(scene,[mutare,harare,bulawayo,gweru,falls,...makeTowns(world.cities,roads)],ground,[...roads,...metro.ways,...rail.lines,...spurs,...sites.filter(q=>q.round).map(q=>({half:q.R+6,pts:[q.c]}))]),plant=buildVegetation(scene,climate,ground,[...roads,...metro.ways,...rail.lines,...spurs,...towns.obstacles],water),bus=makeBus(scene),keys={};
+const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale,(x,z)=>zones.colour(x,z)),metro=buildMetro(scene,{mutare,harare,bulawayo,gweru,vicfalls:falls},roads,world.cities,ground),towns=buildTowns(scene,[mutare,harare,bulawayo,gweru,falls,...makeTowns(world.cities,roads)],ground,[...roads,...metro.ways,...rail.lines,...spurs,...sites.filter(q=>q.round).map(q=>({half:q.R+6,pts:[q.c]}))]),plant=buildVegetation(scene,gl,vegCfg,zones,ground,[...roads,...metro.ways,...rail.lines,...spurs,...towns.obstacles],water,world.cities),debug=makeDebug(zones,gl),bus=makeBus(scene),keys={};
 let sel;
 // send Lupane <-> Gweru routes over the flyover
 const takeFlyover=(s,path)=>{const f=metro.fly;if(!f||!f.legs.every(id=>s.legs.some(l=>(l.r.from==id&&l.r.to=='bulawayo')||(l.r.to==id&&l.r.from=='bulawayo'))))return path;
@@ -54,9 +55,15 @@ const deck=(x,z,y,h)=>{const I=Math.floor(x/10),J=Math.floor(z/10);let best=16;f
 const clock=new THREE.Clock(),railMap=rail.lines.map(l=>({points:l.pts.map(p=>[p.x,p.z]),color:'#ff8c42'})),
 signs=makeSigns([...roads,...metro.ways,...towns.obstacles.filter(o=>o.name),...rail.lines,...water.water.filter(w=>w.type!='falls').map(w=>({water:true,half:w.width/2,
   name:w.type=='river'&&!/Gorge/.test(w.name)?w.name+' River':w.name,pts:new THREE.CatmullRomCurve3(w.points.map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal').getSpacedPoints(Math.ceil(w.points.length*60))}))],world.cities);
+$('quality').value=vegCfg.defaultQuality;$('quality').onchange=()=>plant.setQuality($('quality').value);
+$('zones').onclick=()=>debug.toggle();addEventListener('keydown',e=>e.key=='v'&&debug.toggle());
+const q=new URLSearchParams(location.search);
+if(q.has('quality')){$('quality').value=q.get('quality');plant.setQuality(q.get('quality'));}
+if(q.has('at')){const[x,z]=q.get('at').split(',').map(Number);let best,d=1e9,n;for(const r of roads)r.pts.forEach((p,i)=>{const e=Math.hypot(p.x-x,p.z-z);if(e<d){d=e;best=p;n=r.pts[i+3]||r.pts[i-3];}});bus.place(best,n);$('menu').className='panel off';window.__veg={plant,gl};}
+if(q.has('zones'))debug.toggle();
 gl.setAnimationLoop(()=>{
   const dt=Math.min(clock.getDelta(),.05),p=bus.mesh.position;
-  bus.update(dt,keys,(x,z)=>deck(x,z,p.y-.75,metro.surface(x,z,p.y-.75)));rail.update(dt);crossingFx(dt,rail.trains);surfaceFx.bump(p,bus.v,onRoadBump);joltV+=(-jolt*180-joltV*14)*dt;jolt+=joltV*dt;p.y+=jolt;signs(p.x,p.z);stream(p.x,p.z);plant(p.x,p.z);towns.update(p.x,p.z);
+  bus.update(dt,keys,(x,z)=>deck(x,z,p.y-.75,metro.surface(x,z,p.y-.75)));rail.update(dt);crossingFx(dt,rail.trains);surfaceFx.bump(p,bus.v,onRoadBump);joltV+=(-jolt*180-joltV*14)*dt;jolt+=joltV*dt;p.y+=jolt;if(plant.collide(p))bus.v*=.5;signs(p.x,p.z);stream(p.x,p.z);plant.update(p.x,p.z,dt);debug.update(p.x,p.z);towns.update(p.x,p.z);
   cam.position.set(p.x-Math.sin(bus.h)*18,p.y+8,p.z-Math.cos(bus.h)*18);cam.lookAt(p.x,p.y+3,p.z);
   $('speed').textContent=Math.round(Math.abs(bus.v)*3.6)+' km/h';
   drawMap($('gps'),roads,world.cities,sel,p,water.water.concat(railMap));gl.render(scene,cam);
