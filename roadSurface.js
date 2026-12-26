@@ -29,29 +29,34 @@ export function buildRoadSurface(scene,roads,cities){
   const flat=k=>new THREE.MeshLambertMaterial({map:decal(k),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide});
   const D=Object.fromEntries(['pothole','patch','crosswalk','stop','arrow'].map(k=>[k,flat(k)]));
   const plane=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),o=new THREE.Object3D();
-  function ribbon(pts,bank,dist,i0,i1,half,sh,mat){
+  function ribbon(pts,bank,dist,i0,i1,half,sh,mat,lift){
     const pos=[],uv=[],idx=[];
     for(let i=i0;i<=i1;i++){const p=pts[i],u=pts[Math.max(0,i-1)],v=pts[Math.min(pts.length-1,i+1)],l=Math.hypot(v.x-u.x,v.z-u.z)||1,nx=-(v.z-u.z)/l,nz=(v.x-u.x)/l,w=half+sh;
-      for(const s of[-1,1]){pos.push(p.x+nx*w*s,p.y+.15-s*bank[i]*w,p.z+nz*w*s);uv.push(s<0?0:1,dist[i]/TILE);}
+      for(const s of[-1,1]){pos.push(p.x+nx*w*s,p.y+.15+lift-s*bank[i]*w,p.z+nz*w*s);uv.push(s<0?0:1,dist[i]/TILE);}
       if(i>i0){const k=(i-i0)*2;idx.push(k-2,k-1,k,k-1,k+1,k);}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
     const m=new THREE.Mesh(g,mat);scene.add(m);return m;
   }
   const place=(list,mat)=>{if(!list.length)return;const m=new THREE.InstancedMesh(plane,mat,list.length);
     list.forEach((d,i)=>{o.position.set(d.x,d.y,d.z);o.rotation.set(0,d.h,0);o.scale.set(d.w,1,d.l);o.updateMatrix();m.setMatrixAt(i,o.matrix);});m.computeBoundingSphere();scene.add(m);};
+  const used=new Map(),rank=new Map();
+  for(const r of [...roads].sort((a,b)=>a.half-b.half)){
+    const A=used.get(r.from)??used.set(r.from,new Set()).get(r.from),B=used.get(r.to)??used.set(r.to,new Set()).get(r.to);
+    let k=0;while(A.has(k)||B.has(k))k++;A.add(k);B.add(k);rank.set(r,k);}
   for(const r of roads){
+    const lift=Math.min(rank.get(r),8)*.015;
     const meta=Object.assign(r,describeRoad(r)),{pts,bank,half}=r,sh=r.shoulder=='none'?0:1.5,rnd=seeded(r.potholeSeed),dist=[0];
     for(let i=1;i<pts.length;i++)dist[i]=dist[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z);
     for(let i0=0;i0<pts.length-1;i0+=CHUNK){
       const i1=Math.min(pts.length-1,i0+CHUNK),mid=pts[(i0+i1)>>1],city=nodes.some(c=>Math.hypot(c.x-mid.x,c.z-mid.z)<500);
       const bend=bank.slice(i0,i1).filter(b=>Math.abs(b)>.03).length>(i1-i0)*.3;
       const style=city?'urban_divider':bend&&meta.markingStyle!='faded'?'no_overtake_solid':meta.markingStyle;
-      ribbon(pts,bank,dist,i0,i1,half,sh,material({lanes:r.lanes,condition:r.condition,markingStyle:style,shoulder:r.shoulder,half,city}));
+      ribbon(pts,bank,dist,i0,i1,half,sh,material({lanes:r.lanes,condition:r.condition,markingStyle:style,shoulder:r.shoulder,half,city}),lift);
       const lists={pothole:[],patch:[]},rate={pristine:0,fresh_resurfaced:0,aging:.02,patched:.05,heavily_worn:.25}[r.condition];
       for(let i=i0;i<i1;i++){const p=pts[i],q=pts[i+1],h=Math.atan2(q.x-p.x,q.z-p.z);
         if(cities.some(c=>Math.abs(c.x-p.x)<30&&Math.abs(c.z-p.z)<30))continue;
         for(const [kind,chance] of[['pothole',city?rate/3:rate],['patch',r.patchDensity*.18]])if(rnd()<chance){
-          const s=(rnd()-.5)*1.6*(half-1),w=kind=='patch'?1.5+rnd()*2:.8+rnd()*1.3,d={x:p.x+Math.cos(h)*s,z:p.z-Math.sin(h)*s,h,w,l:kind=='patch'?w*(1+rnd()):w,y:p.y+(kind=='patch'?.17:.19)+bank[i]*s*.9};
+          const s=(rnd()-.5)*1.6*(half-1),w=kind=='patch'?1.5+rnd()*2:.8+rnd()*1.3,d={x:p.x+Math.cos(h)*s,z:p.z-Math.sin(h)*s,h,w,l:kind=='patch'?w*(1+rnd()):w,y:p.y+lift+(kind=='patch'?.17:.19)+bank[i]*s*.9};
           lists[kind].push(d);
           if(kind=='pothole'){const k=Math.floor(d.x/20)+','+Math.floor(d.z/20);(holes.get(k)||holes.set(k,[]).get(k)).push(d);}}}
       place(lists.patch,D.patch);place(lists.pothole,D.pothole);
@@ -60,7 +65,7 @@ export function buildRoadSurface(scene,roads,cities){
     for(const [end,from,dir] of[[r.from,0,1],[r.to,pts.length-1,-1]]){if(!BIG.includes(end))continue;
       for(const [n,kind,w,l,off] of[[4,'crosswalk',half*2,4,0],[5,'stop',half,1.4,-1],[8,'arrow',2,6,-1]]){
         const i=from+dir*n;if(!pts[i+dir])continue;const p=pts[i],h=Math.atan2(p.x-pts[i+dir].x,p.z-pts[i+dir].z),s=off*half/2;
-        place([{x:p.x+Math.cos(h)*s,z:p.z-Math.sin(h)*s,y:p.y+.2,h:h+Math.PI,w,l}],D[kind]);}}
+        place([{x:p.x+Math.cos(h)*s,z:p.z-Math.sin(h)*s,y:p.y+lift+.2,h:h+Math.PI,w,l}],D[kind]);}}
   }
   let last=null;
   return {

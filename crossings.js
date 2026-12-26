@@ -14,6 +14,8 @@ export function planCrossings(roads,rails,cities){
     if(f.type=='road_over'){const p=f.road.pts;
       for(let i=Math.max(1,f.i-9);i<Math.min(p.length-1,f.i+10);i++){const q=p[i];q.base??=q.y;q.y=Math.max(q.y,q.base+6.5*ease(Math.hypot(q.x-f.x,q.z-f.z),70));}
       for(let i=Math.max(1,f.i-10);i<Math.min(p.length-1,f.i+10);i++)for(let k=0;k<4;k++){const q=p[i].clone().lerp(p[i+1],k/4);decks.push(q);}}
+    // raise the rails to meet the road at level crossings
+    if(f.type=='level')f.line.pts.forEach((q,j)=>{const d=Math.hypot(q.x-f.x,q.z-f.z);if(d<40)f.line.lift[j]=Math.max(f.line.lift[j],.25*ease(d,40));});
     if(f.type=='rail_over')f.line.pts.forEach((q,j)=>{const d=Math.hypot(q.x-f.x,q.z-f.z);if(d<80)f.line.lift[j]=Math.max(f.line.lift[j],7*ease(d,80));});
   }
   return {found,decks};
@@ -27,7 +29,7 @@ export function buildCrossings(scene,{found},ground){
       for(const x of[-w,w])box(g,.4,1.1,30,x,f.road.pts[f.i].y-g.position.y+.7,0,concrete);}
     else if(f.type=='rail_over'){for(const x of[-w-1,w+1])box(g,1.6,7,4,x,3.5,0,concrete);box(g,2*w+4,.9,5,0,6.6,0,concrete);
       sign(g,'CLEARANCE 5.5 m',0,0,-2.8,0,{w:5,up:5,bg:'#8a3b22'});}
-    else{const y=f.y-g.position.y+.2;box(g,2*w,.12,5,0,y,0,panel);
+    else{const y=f.y-g.position.y+.23;box(g,2*f.road.half,.06,4,0,y,0,panel);
       for(const s of[-1,1]){box(g,w,.05,.5,s*-w/2,y+.05,s*-9,white);
         sign(g,'⚠ LEVEL CROSSING',s*(w+2),y-.4,s*-45,s>0?0:Math.PI,{w:5,bg:'#8a3b22'});
         const x=s*(w+.8),z=s*-6;box(g,.25,4,.25,x,y+2,z,steel);const l=[box(g,.55,.55,.3,x-.35,y+3.6,z,lampA),box(g,.55,.55,.3,x+.35,y+3.6,z,lampB)];

@@ -23,7 +23,7 @@ export function buildJunctions(scene,sites){
   const white=flat(0xeeeade,-5),apron=flat(0x9a6b55,-4),grass=flat(0x4f7d3a,-4),kerb=flat(0xd8d8d2,-4),chevron=flat(0xf2c12e,0);
   const add=(geo,m,x,y,z,flatten=true)=>{const d=new THREE.Mesh(geo,m);if(flatten)d.rotation.x=-Math.PI/2;d.position.set(x,y,z);scene.add(d);};
   for(const {c,legs,R,round} of sites){
-    const y=c.y+.24,half=Math.max(...legs.map(r=>r.half));
+    const y=c.y+.32,half=Math.max(...legs.map(r=>r.half));
     const disc=rad=>{const g=new THREE.CircleGeometry(rad,48).rotateX(-Math.PI/2);add(g,asphalt(g,legs[0].condition),c.x,y,c.z,false);};
     if(!round){disc(half+3);continue;}
     disc(R);add(new THREE.RingGeometry(R-.9,R-.5,48),white,c.x,y+.03,c.z);
@@ -35,7 +35,7 @@ export function buildJunctions(scene,sites){
       // splitter wedge (painted, so buses can never snag on it) and yield dashes on the entry half
       const tri=new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(-1.3,-.1),new THREE.Vector2(0,10),new THREE.Vector2(1.3,-.1)]);
       const w=new THREE.Mesh(new THREE.ShapeGeometry(tri),white);w.rotation.set(Math.PI/2,0,-yaw);const [wx,wz]=at(R-.5,0);w.position.set(wx,y+.06,wz);scene.add(w);
-      for(let s=.8;s<r.half;s+=1.4){const [x,z]=at(R+.6,s);box(scene,.9,.04,.5,x,p.y+.22,z,white).rotation.y=yaw;}
+      for(let s=.8;s<r.half;s+=1.4){const [x,z]=at(R+.6,s);box(scene,.9,.04,.5,x,p.y+.3,z,white).rotation.y=yaw;}
       const [sx,sz]=at(R+9,r.half+3.5);sign(scene,`${c.name} Roundabout`,sx,p.y-.4,sz,yaw+Math.PI,{w:6});
     }
   }
