@@ -33,5 +33,11 @@ export function buildMutare(scene,data,ground,roads){
     }
     for(const [x,z] of spots)blocks.push({half:w/2,pts:[{x,z}]});
   }
+  if(data.bridge){
+    const [ax,az]=data.bridge.from,[bx,bz]=data.bridge.to,len=Math.hypot(bx-ax,bz-az)+14,y=Math.max(ground(ax,az),ground(bx,bz))+.6;
+    const g=new THREE.Group(),box=(w,h,d,x,py,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,py,0);g.add(m);return m;};
+    box(len,.4,9,0,0,0x55585e);for(const z of[-4.6,4.6]){box(len,.3,.3,0,2,0xc0392b).position.z=z;for(let x=-len/2;x<=len/2;x+=4)box(.3,2,.3,x,1,0xc0392b).position.z=z;}
+    g.position.set((ax+bx)/2,y,(az+bz)/2);g.rotation.y=-Math.atan2(bz-az,bx-ax);scene.add(g);
+  }
   return [...streets,...blocks];
 }

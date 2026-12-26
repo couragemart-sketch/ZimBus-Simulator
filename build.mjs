@@ -2,7 +2,7 @@
 import {copyFileSync,mkdirSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
 import {dirname,basename} from 'node:path';
 rmSync('www',{recursive:true,force:true});
-const files=['src/main.js','src/roads/roads.js','src/terrain/terrain.js','src/cities/cities.js','src/vehicle/bus.js','src/ui/ui.js','src/mutare/mutare.js','data/zimbabwe_mutare.json','data/zimbabwe_harare.json','data/zimbabwe_bulawayo.json','src/climate/climate.js','src/vegetation/vegetation.js','data/zimbabwe_vegetation.json','data/zimbabwe_rainfall.json','src/water/water.js','data/zimbabwe_water.json','data/zimbabwe_cities.json','data/zimbabwe_roads.json'];
+const files=['src/main.js','src/roads/roads.js','src/terrain/terrain.js','src/cities/cities.js','src/vehicle/bus.js','src/ui/ui.js','src/mutare/mutare.js','data/zimbabwe_mutare.json','data/zimbabwe_harare.json','data/zimbabwe_bulawayo.json','data/zimbabwe_gweru.json','data/zimbabwe_vicfalls.json','src/climate/climate.js','src/vegetation/vegetation.js','data/zimbabwe_vegetation.json','data/zimbabwe_rainfall.json','src/water/water.js','data/zimbabwe_water.json','data/zimbabwe_cities.json','data/zimbabwe_roads.json'];
 for(const f of files){
   const from=[basename(f),f].find(p=>existsSync(p));
   if(!from) throw new Error('Missing file: '+basename(f));

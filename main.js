@@ -11,7 +11,7 @@ import {route,drawMap,describe} from './ui/ui.js';
 const $=id=>document.getElementById(id), load=f=>fetch(`./data/${f}.json`).then(r=>r.json());
 const [world,net]=await Promise.all([load('zimbabwe_cities'),load('zimbabwe_roads')]);
 const water=await load('zimbabwe_water');
-const mutare=await load('zimbabwe_mutare'),harare=await load('zimbabwe_harare'),bulawayo=await load('zimbabwe_bulawayo');
+const mutare=await load('zimbabwe_mutare'),harare=await load('zimbabwe_harare'),bulawayo=await load('zimbabwe_bulawayo'),gweru=await load('zimbabwe_gweru'),falls=await load('zimbabwe_vicfalls');
 const climate=makeClimate(await load('zimbabwe_vegetation'),await load('zimbabwe_rainfall'));
 const natural=makeNatural(world),{roads,ground,meshes}=buildRoads(net,world.cities,natural);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9cc3de);scene.fog=new THREE.Fog(0x9cc3de,900,6000);
@@ -21,7 +21,7 @@ const resize=()=>{gl.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/inner
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(1,2,1);scene.add(sun,new THREE.AmbientLight(0xffffff,1),...meshes());
 buildCities(scene,world.cities);
 buildWater(scene,water,ground);
-const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale,(x,z)=>groundColour(climate.vegAt(x,z))),plant=buildVegetation(scene,climate,ground,[...roads,...buildMutare(scene,mutare,ground,roads),...buildMutare(scene,harare,ground,roads),...buildMutare(scene,bulawayo,ground,roads)],water),bus=makeBus(scene),keys={};
+const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale,(x,z)=>groundColour(climate.vegAt(x,z))),plant=buildVegetation(scene,climate,ground,[...roads,...buildMutare(scene,mutare,ground,roads),...buildMutare(scene,harare,ground,roads),...buildMutare(scene,bulawayo,ground,roads),...buildMutare(scene,gweru,ground,roads),...buildMutare(scene,falls,ground,roads)],water),bus=makeBus(scene),keys={};
 let sel;
 const select=()=>{sel=route(roads,$('from').value,$('to').value);bus.auto=null;describe(sel,world.meta);drawMap($('map'),roads,world.cities,sel,null,water.water);};
 for(const id of['from','to']){for(const c of [...world.cities].sort((a,b)=>a.name.localeCompare(b.name)))$(id).add(new Option(c.name,c.id));$(id).onchange=select;}
