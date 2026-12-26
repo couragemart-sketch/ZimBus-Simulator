@@ -1,13 +1,26 @@
 import * as THREE from 'three';
-import {roadMaps,decal,seeded,TILE} from './roadTextures.js';
+import {roadMaps,decal,seeded,TILE,PRESET} from './roadTextures.js';
 const BIG=['mutare','harare','bulawayo','gweru','vicfalls'],CHUNK=50;
+const CONDITIONS=Object.keys(PRESET),shared=new Map();
+// one plain asphalt material per condition, shared by junctions, ramps and streets
+export function asphalt(geo,condition='aging'){
+  const p=geo.attributes.position,uv=[];for(let i=0;i<p.count;i++)uv.push(p.getX(i)/12,p.getZ(i)/32);
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+  if(!shared.has(condition)){const m=roadMaps({condition,lanes:2,markingStyle:'none',shoulder:'none',half:5,city:false});
+    shared.set(condition,new THREE.MeshStandardMaterial({map:m.albedo,roughnessMap:m.roughness,normalMap:m.normal,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));}
+  return shared.get(condition);
+}
 // Per-road metadata. Any of these fields set in zimbabwe_roads.json overrides the default.
 export function describeRoad(r){
   const s=[...r.id].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,7),roll=seeded(s)(),trunk=['harare','mutare','bulawayo','gweru','kwekwe','kadoma','chegutu','marondera','rusape'];
   const main=trunk.includes(r.from)&&trunk.includes(r.to),border=/forbes|beitbridge|chirundu|kazungula|kanyemba/.test(r.id);
-  const condition=r.condition??(main?(roll<.6?'new':'aging'):r.class=='secondary'||border?(roll<.5?'degraded':'patched'):['aging','patched','degraded','new'][Math.floor(roll*4)]);
-  return {condition,shoulder:r.shoulder??(main?'paved':r.class=='secondary'?'none':'gravel'),markingStyle:r.markingStyle??(condition=='degraded'?'faded':'highway_dashed'),
-    potholeSeed:r.potholeSeed??s,patchDensity:r.patchDensity??{new:0,aging:.15,patched:.8,degraded:.4}[condition]};
+  // weighted variety: main highways lean newer, minor and border roads lean older
+  const W=main?[30,30,25,10,5]:r.class=='secondary'||border?[8,12,30,30,20]:[18,20,32,20,10];
+  let t=roll*100,k=0;while(k<4&&t>=W[k])t-=W[k++];
+  const named={new:'pristine',degraded:'heavily_worn'}[r.condition]??r.condition;
+  const condition=PRESET[named]?named:CONDITIONS[k];
+  return {condition,shoulder:r.shoulder??(main?'paved':r.class=='secondary'?'none':'gravel'),markingStyle:r.markingStyle??(condition=='heavily_worn'?'faded':'highway_dashed'),
+    potholeSeed:r.potholeSeed??s,patchDensity:r.patchDensity??{pristine:0,fresh_resurfaced:0,aging:.15,patched:.8,heavily_worn:.4}[condition]};
 }
 export function buildRoadSurface(scene,roads,cities){
   const mats=new Map(),holes=new Map(),nodes=cities.filter(c=>BIG.includes(c.id));
@@ -34,7 +47,7 @@ export function buildRoadSurface(scene,roads,cities){
       const bend=bank.slice(i0,i1).filter(b=>Math.abs(b)>.03).length>(i1-i0)*.3;
       const style=city?'urban_divider':bend&&meta.markingStyle!='faded'?'no_overtake_solid':meta.markingStyle;
       ribbon(pts,bank,dist,i0,i1,half,sh,material({lanes:r.lanes,condition:r.condition,markingStyle:style,shoulder:r.shoulder,half,city}));
-      const lists={pothole:[],patch:[]},rate={new:0,aging:.04,patched:.08,degraded:.35}[r.condition];
+      const lists={pothole:[],patch:[]},rate={pristine:0,fresh_resurfaced:0,aging:.02,patched:.05,heavily_worn:.25}[r.condition];
       for(let i=i0;i<i1;i++){const p=pts[i],q=pts[i+1],h=Math.atan2(q.x-p.x,q.z-p.z);
         if(cities.some(c=>Math.abs(c.x-p.x)<30&&Math.abs(c.z-p.z)<30))continue;
         for(const [kind,chance] of[['pothole',city?rate/3:rate],['patch',r.patchDensity*.18]])if(rnd()<chance){

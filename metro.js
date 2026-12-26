@@ -1,3 +1,4 @@
+import {asphalt} from '../roads/roadSurface.js';
 import * as THREE from 'three';
 import {sign} from '../signs/signs.js';
 // Ring roads, interchanges, bus stops, extra suburbs and on-screen road/river names.
@@ -58,7 +59,7 @@ export function buildMetro(scene,data,roads,cities,ground){
   }
   // meshes
   const mat=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
-  const tar=mat(0x3b3e45),concrete=mat(0xb4b1a8),earth=mat(0x9a7a55),rails=mat(0xd5d8da),pillars=[];
+  const concrete=mat(0xb4b1a8),earth=mat(0x9a7a55),rails=mat(0xd5d8da),pillars=[];
   const wall=(edge,top,bottom,m)=>{const pos=[],idx=[];edge.forEach((e,i)=>{pos.push(e.x,e.y+top,e.z,e.x,bottom(e),e.z);
       if(i&&e.on&&edge[i-1].on){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}});
     if(!idx.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,m));};
@@ -67,7 +68,7 @@ export function buildMetro(scene,data,roads,cities,ground){
       for(const k of[-1,1])pos.push(p.x+nx*w.half*k,p.y,p.z+nz*w.half*k);
       if(i){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}
       if(i%6==0&&w.lift[i]>3&&roads.every(r=>r.pts.every(q=>Math.abs(q.x-p.x)>r.half+3||Math.abs(q.z-p.z)>r.half+3)))pillars.push([p,w.lift[i]]);});
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,tar));
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,asphalt(g)));
     for(const k of[0,1]){const edge=w.pts.map((p,i)=>{const j=(i*2+k)*3,lift=w.lift[i];return {x:pos[j],y:pos[j+1],z:pos[j+2],lift,on:true};});
       const pick=f=>edge.map(e=>({...e,on:f(e.lift)}));
       wall(pick(l=>l>.5&&l<=3.5),0,e=>ground(e.x,e.z),earth);wall(pick(l=>l>3.5),0,e=>e.y-1,concrete);wall(pick(l=>l>1.2),1,e=>e.y+.55,rails);}}

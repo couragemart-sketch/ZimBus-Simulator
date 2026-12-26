@@ -1,3 +1,4 @@
+import {asphalt} from '../roads/roadSurface.js';
 import * as THREE from 'three';
 import {box,sign} from '../signs/signs.js';
 // Parameterised clockwise roundabout (left-hand traffic) for every 3+ way junction, aprons elsewhere.
@@ -19,12 +20,13 @@ export function roundPath(path,sites){
 }
 export function buildJunctions(scene,sites){
   const flat=(color,o)=>new THREE.MeshLambertMaterial({color,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:o});
-  const tar=flat(0x3a3c41,-3),white=flat(0xeeeade,-5),apron=flat(0x9a6b55,-4),grass=flat(0x4f7d3a,-4),kerb=flat(0xd8d8d2,-4),chevron=flat(0xf2c12e,0);
+  const white=flat(0xeeeade,-5),apron=flat(0x9a6b55,-4),grass=flat(0x4f7d3a,-4),kerb=flat(0xd8d8d2,-4),chevron=flat(0xf2c12e,0);
   const add=(geo,m,x,y,z,flatten=true)=>{const d=new THREE.Mesh(geo,m);if(flatten)d.rotation.x=-Math.PI/2;d.position.set(x,y,z);scene.add(d);};
   for(const {c,legs,R,round} of sites){
     const y=c.y+.24,half=Math.max(...legs.map(r=>r.half));
-    if(!round){add(new THREE.CircleGeometry(half+3,32),tar,c.x,y,c.z);continue;}
-    add(new THREE.CircleGeometry(R,48),tar,c.x,y,c.z);add(new THREE.RingGeometry(R-.9,R-.5,48),white,c.x,y+.03,c.z);
+    const disc=rad=>{const g=new THREE.CircleGeometry(rad,48).rotateX(-Math.PI/2);add(g,asphalt(g,legs[0].condition),c.x,y,c.z,false);};
+    if(!round){disc(half+3);continue;}
+    disc(R);add(new THREE.RingGeometry(R-.9,R-.5,48),white,c.x,y+.03,c.z);
     add(new THREE.RingGeometry(R*.36,R*.5,48),apron,c.x,y+.04,c.z);
     add(new THREE.CylinderGeometry(R*.36,R*.37,.6,40),kerb,c.x,y+.3,c.z,false);add(new THREE.CylinderGeometry(R*.3,R*.33,.5,32),grass,c.x,y+.8,c.z,false);
     for(let k=0;k<12;k++){const a=k*Math.PI/6,g=box(scene,1.4,.7,.2,c.x+Math.cos(a)*R*.34,y+.95,c.z+Math.sin(a)*R*.34,chevron);g.rotation.y=-a+Math.PI/2;}

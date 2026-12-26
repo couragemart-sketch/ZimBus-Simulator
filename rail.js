@@ -14,7 +14,7 @@ export function buildRail(scene,cities,ground,plan){
       if(i){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}});
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,m));};
   const path=list=>{const c=new THREE.CatmullRomCurve3(list,false,'centripetal');c.arcLengthDivisions=2000;return c.getSpacedPoints(Math.ceil(c.getLength()/8));};
-  const ballast=flat(0x8a3b22),steel=flat(0xff8c42),ties=[];
+  const ballast=flat(0x77726a),steel=flat(0xb8bec4),ties=[];
   for(const [name,ids] of LINES){
     const s=ids.split(' ').filter(i=>by[i]).map(i=>by[i]);if(s.length<2)continue;
     lines0.push({name,s,pts:path(s.map(c=>new THREE.Vector3(c.x-45,0,c.z-35))),half:3});
