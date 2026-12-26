@@ -10,6 +10,16 @@ export function asphalt(geo,condition='aging'){
     shared.set(condition,new THREE.MeshStandardMaterial({map:m.albedo,roughnessMap:m.roughness,normalMap:m.normal,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));}
   return shared.get(condition);
 }
+// marked asphalt for streets and ramps built as left/right vertex pairs
+export function lanePaint(geo,condition='aging'){
+  const p=geo.attributes.position,uv=[];let d=0;
+  for(let i=0;i<p.count;i+=2){if(i)d+=Math.hypot(p.getX(i)-p.getX(i-2),p.getZ(i)-p.getZ(i-2));uv.push(0,d/TILE,1,d/TILE);}
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+  const key='lanes'+condition;
+  if(!shared.has(key)){const m=roadMaps({condition,lanes:2,markingStyle:'highway_dashed',shoulder:'none',half:3,city:true});
+    shared.set(key,new THREE.MeshStandardMaterial({map:m.albedo,roughnessMap:m.roughness,normalMap:m.normal,side:THREE.DoubleSide}));}
+  return shared.get(key);
+}
 // Per-road metadata. Any of these fields set in zimbabwe_roads.json overrides the default.
 export function describeRoad(r){
   const s=[...r.id].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,7),roll=seeded(s)(),trunk=['harare','mutare','bulawayo','gweru','kwekwe','kadoma','chegutu','marondera','rusape'];
@@ -63,7 +73,7 @@ export function buildRoadSurface(scene,roads,cities){
     }
     // urban stop bars, crosswalks and arrows on the approaches to the big cities
     for(const [end,from,dir] of[[r.from,0,1],[r.to,pts.length-1,-1]]){if(!BIG.includes(end))continue;
-      for(const [n,kind,w,l,off] of[[4,'crosswalk',half*2,4,0],[5,'stop',half,1.4,-1],[8,'arrow',2,6,-1]]){
+      for(const [n,kind,w,l,off] of[[4,'crosswalk',half*2,4,0],[5,'stop',half,1.4,1],[8,'arrow',2,6,1]]){
         const i=from+dir*n;if(!pts[i+dir])continue;const p=pts[i],h=Math.atan2(p.x-pts[i+dir].x,p.z-pts[i+dir].z),s=off*half/2;
         place([{x:p.x+Math.cos(h)*s,z:p.z-Math.sin(h)*s,y:p.y+lift+.2,h:h+Math.PI,w,l}],D[kind]);}}
   }

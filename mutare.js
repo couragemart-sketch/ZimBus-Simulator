@@ -1,4 +1,4 @@
-import {asphalt} from '../roads/roadSurface.js';
+import {lanePaint} from '../roads/roadSurface.js';
 import * as THREE from 'three';
 import {sign} from '../signs/signs.js';
 // Draws every town. Layout is computed once; meshes exist only while the bus is nearby.
@@ -44,9 +44,9 @@ export function buildTowns(scene,towns,ground,roads){
     for(const s of t.lines){
       const pos=[],idx=[],n=s.pts.length;
       s.pts.forEach((p,i)=>{const u=s.pts[Math.max(0,i-1)],v=s.pts[Math.min(n-1,i+1)],l=Math.hypot(v.x-u.x,v.z-u.z)||1,nx=-(v.z-u.z)/l,nz=(v.x-u.x)/l;
-        for(const k of[-1,1]){const x=p.x+nx*3*k,z=p.z+nz*3*k;pos.push(x,ground(x,z)+.3,z);}
+        for(const k of[-1,1]){const x=p.x+nx*3*k,z=p.z+nz*3*k;pos.push(x,ground(x,z)+.3+t.lines.indexOf(s)%7*.012,z);}
         if(i){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}});
-      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);g.add(new THREE.Mesh(geo,asphalt(geo,s.name?'aging':'patched')));
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);g.add(new THREE.Mesh(geo,lanePaint(geo,s.name?'aging':'patched')));
       if(s.name)roadside(s.name,s,Math.min(2,n-2),'#10543a');
     }
     for(const p of t.places){let best,k=0,d=1e9;for(const s of t.lines)s.pts.forEach((q,i)=>{const e=Math.hypot(q.x-p.pos[0],q.z-p.pos[1]);if(e<d){d=e;best=s;k=i;}});

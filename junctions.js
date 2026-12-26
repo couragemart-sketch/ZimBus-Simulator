@@ -1,3 +1,4 @@
+import {decal} from '../roads/roadTextures.js';
 import {asphalt} from '../roads/roadSurface.js';
 import * as THREE from 'three';
 import {box,sign} from '../signs/signs.js';
@@ -24,11 +25,15 @@ export function buildJunctions(scene,sites){
   const add=(geo,m,x,y,z,flatten=true)=>{const d=new THREE.Mesh(geo,m);if(flatten)d.rotation.x=-Math.PI/2;d.position.set(x,y,z);scene.add(d);};
   for(const {c,legs,R,round} of sites){
     const y=c.y+.32,half=Math.max(...legs.map(r=>r.half));
-    const disc=rad=>{const g=new THREE.CircleGeometry(rad,48).rotateX(-Math.PI/2);add(g,asphalt(g,legs[0].condition),c.x,y,c.z,false);};
+    const disc=rad=>{const g=new THREE.CircleGeometry(rad,48).rotateX(-Math.PI/2);add(g,asphalt(g,legs[0].condition),c.x,round?y:c.y+.12,c.z,false);};
     if(!round){disc(half+3);continue;}
     disc(R);add(new THREE.RingGeometry(R-.9,R-.5,48),white,c.x,y+.03,c.z);
     add(new THREE.RingGeometry(R*.36,R*.5,48),apron,c.x,y+.04,c.z);
     add(new THREE.CylinderGeometry(R*.36,R*.37,.6,40),kerb,c.x,y+.3,c.z,false);add(new THREE.CylinderGeometry(R*.3,R*.33,.5,32),grass,c.x,y+.8,c.z,false);
+    const arrow=new THREE.MeshBasicMaterial({map:decal('arrow'),transparent:true,depthWrite:false});
+    for(let k=0;k<24;k++){const t=k*Math.PI/12;box(scene,.25,.04,R*.13,c.x+Math.cos(t)*R*.56,y+.05,c.z+Math.sin(t)*R*.56,white).rotation.y=-t;}
+    for(let k=0;k<6;k++){const t=k*Math.PI/3,m=new THREE.Mesh(new THREE.PlaneGeometry(1.8,4.5).rotateX(-Math.PI/2),arrow);
+      m.position.set(c.x+Math.cos(t)*R*.73,y+.06,c.z+Math.sin(t)*R*.73);m.rotation.y=Math.PI-t;scene.add(m);}
     for(let k=0;k<12;k++){const a=k*Math.PI/6,g=box(scene,1.4,.7,.2,c.x+Math.cos(a)*R*.34,y+.95,c.z+Math.sin(a)*R*.34,chevron);g.rotation.y=-a+Math.PI/2;}
     for(const r of legs){const pts=r.from==c.id?r.pts:[...r.pts].reverse(),i=pts.findIndex(p=>Math.hypot(p.x-c.x,p.z-c.z)>R+1);if(i<0)continue;
       const p=pts[i],l=Math.hypot(p.x-c.x,p.z-c.z),ux=(p.x-c.x)/l,uz=(p.z-c.z)/l,at=(d,s)=>[c.x+ux*d-uz*s,c.z+uz*d+ux*s],yaw=Math.atan2(ux,uz);
