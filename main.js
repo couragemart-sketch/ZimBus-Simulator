@@ -5,7 +5,9 @@ import {buildCities} from './cities/cities.js';
 import {buildWater} from './water/water.js';
 import {makeClimate} from './climate/climate.js';
 import {buildVegetation,groundColour} from './vegetation/vegetation.js';
-import {buildMutare} from './mutare/mutare.js';
+import {buildTowns} from './mutare/mutare.js';
+import {makeTowns} from './towns/towns.js';
+import {buildJunctions} from './junctions/junctions.js';
 import {makeBus} from './vehicle/bus.js';
 import {route,drawMap,describe} from './ui/ui.js';
 const $=id=>document.getElementById(id), load=f=>fetch(`./data/${f}.json`).then(r=>r.json());
@@ -20,8 +22,9 @@ document.body.prepend(gl.domElement);
 const resize=()=>{gl.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};addEventListener('resize',resize);resize();
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(1,2,1);scene.add(sun,new THREE.AmbientLight(0xffffff,1),...meshes());
 buildCities(scene,world.cities);
+buildJunctions(scene,roads,world.cities);
 buildWater(scene,water,ground);
-const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale,(x,z)=>groundColour(climate.vegAt(x,z))),plant=buildVegetation(scene,climate,ground,[...roads,...buildMutare(scene,mutare,ground,roads),...buildMutare(scene,harare,ground,roads),...buildMutare(scene,bulawayo,ground,roads),...buildMutare(scene,gweru,ground,roads),...buildMutare(scene,falls,ground,roads)],water),bus=makeBus(scene),keys={};
+const stream=makeTerrain(scene,natural,ground,world.meta.vertical_scale,(x,z)=>groundColour(climate.vegAt(x,z))),towns=buildTowns(scene,[mutare,harare,bulawayo,gweru,falls,...makeTowns(world.cities,roads)],ground,roads),plant=buildVegetation(scene,climate,ground,[...roads,...towns.obstacles],water),bus=makeBus(scene),keys={};
 let sel;
 const select=()=>{sel=route(roads,$('from').value,$('to').value);bus.auto=null;describe(sel,world.meta);drawMap($('map'),roads,world.cities,sel,null,water.water);};
 for(const id of['from','to']){for(const c of [...world.cities].sort((a,b)=>a.name.localeCompare(b.name)))$(id).add(new Option(c.name,c.id));$(id).onchange=select;}
@@ -36,7 +39,7 @@ for(const b of document.querySelectorAll('#pad button')){b.onpointerdown=()=>key
 const clock=new THREE.Clock();
 gl.setAnimationLoop(()=>{
   const dt=Math.min(clock.getDelta(),.05),p=bus.mesh.position;
-  bus.update(dt,keys,ground);stream(p.x,p.z);plant(p.x,p.z);
+  bus.update(dt,keys,ground);stream(p.x,p.z);plant(p.x,p.z);towns.update(p.x,p.z);
   cam.position.set(p.x-Math.sin(bus.h)*18,p.y+8,p.z-Math.cos(bus.h)*18);cam.lookAt(p.x,p.y+3,p.z);
   $('speed').textContent=Math.round(Math.abs(bus.v)*3.6)+' km/h';
   drawMap($('gps'),roads,world.cities,sel,p,water.water);gl.render(scene,cam);
