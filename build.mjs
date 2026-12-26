@@ -6,7 +6,7 @@ import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {prune,textureCompress} from '@gltf-transform/functions';
 import sharp from 'sharp';
 rmSync('www',{recursive:true,force:true});
-const files=['src/main.js','src/roads/roads.js','src/terrain/terrain.js','src/cities/cities.js','src/vehicle/bus.js','src/ui/ui.js','src/signs/signs.js','src/crossings/crossings.js','src/roads/roadTextures.js','src/roads/roadSurface.js','src/metro/metro.js','src/rail/rail.js','src/towns/towns.js','src/junctions/junctions.js','src/mutare/mutare.js','data/zimbabwe_mutare.json','data/zimbabwe_harare.json','data/zimbabwe_bulawayo.json','data/zimbabwe_gweru.json','data/zimbabwe_vicfalls.json','src/climate/climate.js','src/vegetation/vegetation.js','data/zimbabwe_vegetation.json','data/zimbabwe_rainfall.json','data/zimbabwe_vegetation_config.json','src/water/water.js','data/zimbabwe_water.json','data/zimbabwe_cities.json','data/zimbabwe_roads.json'];
+const files=['src/main.js','src/roads/roads.js','src/terrain/terrain.js','src/cities/cities.js','src/vehicle/bus.js','src/ui/ui.js','src/signs/signs.js','src/crossings/crossings.js','src/roads/roadTextures.js','src/roads/roadSurface.js','src/metro/metro.js','src/rail/rail.js','src/towns/towns.js','src/junctions/junctions.js','src/mutare/mutare.js','data/zimbabwe_mutare.json','data/zimbabwe_harare.json','data/zimbabwe_bulawayo.json','data/zimbabwe_gweru.json','data/zimbabwe_vicfalls.json','src/climate/climate.js','src/scenery/scenery.js','src/vegetation/vegetation.js','data/zimbabwe_vegetation.json','data/zimbabwe_rainfall.json','data/zimbabwe_vegetation_config.json','src/water/water.js','data/zimbabwe_water.json','data/zimbabwe_cities.json','data/zimbabwe_roads.json'];
 for(const f of files){
   const from=[basename(f),f].find(p=>existsSync(p));
   if(!from) throw new Error('Missing file: '+basename(f));
@@ -24,7 +24,7 @@ writeFileSync('www/index.html',readFileSync('index.html','utf8')
 // vegetation models: drop normal maps and shrink textures to 512 px to fit phone memory
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);
 mkdirSync('www/assets/vegetation',{recursive:true});
-for(const sp of JSON.parse(readFileSync('www/data/zimbabwe_vegetation_config.json')).species)for(const v of['A','B']){
+for(const sp of JSON.parse(readFileSync('www/data/zimbabwe_vegetation_config.json')).species.filter(s=>s!='acacia'))for(const v of['A','B']){
   const name=`${sp}_${v}.glb`,from=[name,'assets/vegetation/'+name].find(p=>existsSync(p));
   if(!from) throw new Error('Missing model: '+name);
   const doc=await io.read(from);

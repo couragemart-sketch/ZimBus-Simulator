@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptSimplifier} from 'meshoptimizer';
+import {dressing,makeAcacia} from '../scenery/scenery.js';
 
 const hash=(a,b,k)=>{let h=Math.imul(a|0,374761393)^Math.imul(b|0,668265263)^Math.imul(k|0,1274126177);h=Math.imul(h^h>>>13,1103515245);return ((h^h>>>16)>>>0)/4294967296;};
 const noise=(x,z,k)=>{const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,s=u*u*(3-2*u),t=v*v*(3-2*v);
@@ -74,13 +75,13 @@ function bake(gl,model){
   const box=new THREE.Box3().setFromObject(model),h=box.max.y,r=Math.max(-box.min.x,box.max.x,-box.min.z,box.max.z);
   const rt=new THREE.WebGLRenderTarget(256,256);rt.texture.colorSpace=THREE.SRGBColorSpace;
   const sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-r,r,h,0,.1,4*r+10);cam.position.set(0,0,2*r+5);
-  const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(1,2,1);sc.add(sun,new THREE.AmbientLight(0xffffff,1),model);
+  const sun=new THREE.DirectionalLight(0xfff0d8,2.2);sun.position.set(1,1.6,.8);sc.add(sun,new THREE.HemisphereLight(0xd4e6ff,0x8a6a45,1.5),model);
   const old=gl.getClearColor(new THREE.Color()),oa=gl.getClearAlpha();gl.setClearColor(0x33441f,0);gl.setRenderTarget(rt);gl.clear();gl.render(sc,cam);gl.setRenderTarget(null);gl.setClearColor(old,oa);sc.remove(model);
   const mat=new THREE.MeshBasicMaterial({map:rt.texture,alphaTest:.35});
   mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`
     vec3 c=instanceMatrix[3].xyz;float k=length(instanceMatrix[0].xyz);
-    vec3 right=normalize(cross(vec3(0.0,1.0,0.0),cameraPosition-c));
-    vec4 mvPosition=viewMatrix*vec4(c+right*transformed.x*k+vec3(0.0,transformed.y*k,0.0),1.0);gl_Position=projectionMatrix*mvPosition;`);};
+    vec3 right=normalize(cross(vec3(0.0,1.0,0.0),cameraPosition-c));float ky=length(instanceMatrix[1].xyz);
+    vec4 mvPosition=viewMatrix*vec4(c+right*transformed.x*k+vec3(0.0,transformed.y*ky,0.0),1.0);gl_Position=projectionMatrix*mvPosition;`);};
   return {geo:new THREE.PlaneGeometry(2*r,h).translate(0,h/2,0),mat};
 }
 
@@ -97,18 +98,20 @@ export function buildVegetation(scene,gl,cfg,zones,ground,roads,water,cities){
   const roadNear=(x,z,m)=>(busy.get(Math.floor(x/C)+','+Math.floor(z/C))||[]).some(q=>q.road&&(q.x-x)**2+(q.z-z)**2<(q.r+m)**2);
   const slopeOk=(x,z)=>Math.hypot(ground(x+4,z)-ground(x-4,z),ground(x,z+4)-ground(x,z-4))/8<cfg.clear.maxSlope;
   const townDist=(x,z)=>{let d=1e9;for(const c of cities){const e=Math.hypot(c.x-x,c.z-z);if(e<d)d=e;}return d;};
-  const item=(sp,i,j,x,z,s)=>({sp,v:hash(i,j,21)<.5?0:1,x,z,y:ground(x,z),s:s*(.85+.3*hash(i,j,22)),a:hash(i,j,23)*6.283});
+  const item=(sp,i,j,x,z,s)=>({sp,v:hash(i,j,21)<.5?0:1,x,z,y:ground(x,z),s:s*(.85+.3*hash(i,j,22)),a:hash(i,j,23)*6.283,h:.82+.4*hash(i,j,24),w:.85+.32*hash(i,j,25),lean:(hash(i,j,26)-.5)*.14,tint:hash(i,j,27)});
 
   function treeAt(i,j,out){
     const S=cfg.spacing.tree,x=(i+.25+.5*hash(i,j,cfg.seed))*S,z=(j+.25+.5*hash(i,j,cfg.seed+1))*S,r=hash(i,j,cfg.seed+2);
     if(!free(x,z,cfg.clear.road))return;
     const w=zones.weights(x,z),k=+pick({...w},hash(i,j,cfg.seed+3)),Z=zones.Z[k],T=cfg.town,d=townDist(x,z);
     if(d<T.radius||(d<T.roadsideRadius&&roadNear(x,z,cfg.clear.road+7))){
-      if(r<T.density&&slopeOk(x,z))out.push(item(T.species[hash(Math.floor(x/90),Math.floor(z/90),31)<.6?0:1],i,j,x,z,1));return;}
+      if(r<T.density&&slopeOk(x,z))out.push(item(hash(i,j,32)<T.native?pick(Z.species,hash(i,j,33)):T.species[hash(Math.floor(x/90),Math.floor(z/90),31)<.6?0:1],i,j,x,z,1));return;}
+    // scattered roadside specimens, with a few flowering accents
+    if(roadNear(x,z,cfg.roadside.band)&&hash(i,j,34)<cfg.roadside.density){if(slopeOk(x,z))out.push(item(hash(i,j,35)<cfg.roadside.accent?T.species[hash(i,j,36)<.5?0:1]:pick(Z.species,hash(i,j,37)),i,j,x,z,1.1*Z.height));return;}
     const mm=zones.rainAt(x,z),P=cfg.plantation,bx=Math.floor(x/P.block),bz=Math.floor(z/P.block);
     if(P.zones.includes(zones.names[k])&&mm>=P.minRain&&hash(bx,bz,41)<P.share){
       if(x-bx*P.block>6&&z-bz*P.block>6&&slopeOk(x,z)){const px=(i+.5)*S,pz=(j+.5)*S;if(free(px,pz,cfg.clear.road))out.push(item(P.species[hash(bx,bz,42)<.6?0:1],i,j,px,pz,1));}return;}
-    const clump=noise(x/55,z/55,51),dens=Z.trees*zones.density(mm)*(k==0?(clump<.15?.3:1.1):THREE.MathUtils.smoothstep(clump,.2,.75)*1.7);
+    const clump=noise(x/55,z/55,51),dens=Z.trees*zones.density(mm)*(k==0?(clump<.15?.3:1.1):THREE.MathUtils.smoothstep(clump,.2,.75)*1.7*(.35+1.3*noise(x/240,z/240,53)));
     if(r>dens||!slopeOk(x,z))return;
     const sp=pick(Z.species,hash(i,j,cfg.seed+4));out.push(item(sp,i,j,x,z,sp=='baobab'?1:Z.height));
     // forest undergrowth: a small second-layer tree
@@ -138,6 +141,20 @@ export function buildVegetation(scene,gl,cfg,zones,ground,roads,water,cities){
         list.push(c);}
       for(const k of this.cache.keys()){const[a,b]=k.split(',');if(Math.abs(a-I)>N+2||Math.abs(b-J)>N+2)this.cache.delete(k);}
       return {list,missing};}});
+  function tuftAt(i,j,out){
+    const S=cfg.spacing.tuft,x=(i+hash(i,j,91))*S,z=(j+hash(i,j,92))*S;if(!free(x,z,3))return;
+    const w=zones.weights(x,z),Z=zones.Z[+pick({...w},hash(i,j,93))];if(hash(i,j,94)>Z.grass*1.5*noise(x/13,z/13,95)*(Z.crops?0:1.4))return;
+    const o=item('tuft',i,j,x,z,.8+.6*noise(x/29,z/29,96));o.lean=0;out.push(o);}
+  function rockAt(i,j,out){
+    const S=cfg.spacing.rock,x=(i+hash(i,j,101))*S,z=(j+hash(i,j,102))*S,outcrop=noise(x/70,z/70,103)>.74,verge=roadNear(x,z,13);
+    if(hash(i,j,104)>(outcrop?.5:verge?.16:.025)||!free(x,z,4))return;
+    const big=hash(i,j,105)**3,s=outcrop?.4+big*2.4:.25+big*.8,o=item('rock',i,j,x,z,s);o.y-=s*.2;o.lean*=3;out.push(o);
+    if(outcrop)for(let k=1;k<4;k++){const px=x+(hash(i,j,105+k)-.5)*s*4,pz=z+(hash(i,j,110+k)-.5)*s*4,q=s*.4;if(free(px,pz,3)){const n=item('rock',i+k*977,j,px,pz,q);n.y-=q*.2;out.push(n);}}}
+  function shrubAt(i,j,out){
+    const S=cfg.spacing.shrub,x=(i+hash(i,j,121))*S,z=(j+hash(i,j,122))*S;if(!free(x,z,4.5))return;
+    const w=zones.weights(x,z),Z=zones.Z[+pick({...w},hash(i,j,123))];if(Z.crops||hash(i,j,124)>Z.shrubs*noise(x/34,z/34,125)*1.8)return;
+    out.push(item('shrub',i,j,x,z,.7+.6*hash(i,j,126)));}
+  const dress=[[layer(32,cfg.spacing.tuft,cfg.spacing.tuft,tuftAt),'tuft','maxTuft',1],[layer(48,cfg.spacing.rock,cfg.spacing.rock,rockAt),'rock','maxRock',2.6],[layer(48,cfg.spacing.shrub,cfg.spacing.shrub,shrubAt),'shrub','maxShrub',2]];
   const trees=layer(96,cfg.spacing.tree,cfg.spacing.tree,treeAt),grass=layer(32,cfg.spacing.grass,cfg.spacing.grass,grassAt),
         crops=layer(32,cfg.spacing.cropRow,cfg.spacing.cropPlant,cropAt);
 
@@ -145,15 +162,20 @@ export function buildVegetation(scene,gl,cfg,zones,ground,roads,water,cities){
   const models={},group=new THREE.Group();scene.add(group);
   let Q=cfg.quality[cfg.defaultQuality],ready=false,dirty=true,cx=1e9,cz=1e9,solid=new Map(),heroes=[],mixers=[],missing=false;
   const inst=(geo,mat,max)=>{const m=new THREE.InstancedMesh(geo,mat,max);m.frustumCulled=false;m.count=0;m.visible=false;group.add(m);return m;};
+  const extra={};
   async function init(){
+    const D=dressing();
+    for(const [k,max] of[['tuft','maxTuft'],['rock','maxRock'],['shrub','maxShrub'],['shadow','maxShadow']]){
+      let mat=D[k].mat;
+      if(k=='tuft'||k=='shrub'){windy(mat);const wind_=mat.onBeforeCompile;mat.onBeforeCompile=s=>{wind_(s);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);');};mat.customProgramCacheKey=()=>'veg-tuft';}extra[k]=inst(D[k].geo,mat,cfg.quality.high[max]);}
     await MeshoptSimplifier.ready;
     const loader=new GLTFLoader();
     for(const sp of cfg.species){models[sp]=[];for(const v of['A','B']){
-      const g=await loader.loadAsync(`./assets/vegetation/${sp}_${v}.glb`),low=GRASS.includes(sp)||CROPS.includes(sp),parts=[];
+      const g=sp=='acacia'?makeAcacia(v=='A'?0:1):await loader.loadAsync(`./assets/vegetation/${sp}_${v}.glb`),low=GRASS.includes(sp)||CROPS.includes(sp),parts=[];
       g.scene.updateMatrixWorld(true);
       g.scene.traverse(o=>{if(o.isMesh){const geo=o.geometry.clone();geo.morphAttributes={};geo.applyMatrix4(o.matrixWorld);parts.push({geo,mat:o.material});}});
       const total=parts.reduce((s,p)=>s+p.geo.index.count/3,0),at=t=>parts.map(p=>({geo:decimate(p.geo,Math.max(12,t*p.geo.index.count/3/total)),mat:lambert(p.mat)}));
-      const m={g,sp,height:new THREE.Box3().setFromObject(g.scene).max.y};
+      const box=new THREE.Box3().setFromObject(g.scene),m={g,sp,height:box.max.y,crown:Math.max(box.max.x-box.min.x,box.max.z-box.min.z)/2};
       if(low)m.near=at(CROPS.includes(sp)?260:420).map(p=>inst(p.geo,p.mat,Math.ceil(cfg.quality.high[CROPS.includes(sp)?'maxCrop':'maxGrass']*.75)));
       else{m.lod0=at(total).map(p=>inst(p.geo,p.mat,cfg.quality.high.max0));
         m.lod1=at(3200).map(p=>inst(p.geo,p.mat,cfg.quality.high.max1));
@@ -162,9 +184,12 @@ export function buildVegetation(scene,gl,cfg,zones,ground,roads,water,cities){
     }}
     ready=true;
   }
-  const o=new THREE.Object3D();
+  const o=new THREE.Object3D(),col=new THREE.Color();o.rotation.order='YXZ';
   const put=(meshes,t,max)=>{if(meshes[0].count>=Math.min(max,meshes[0].instanceMatrix.count))return false;
-    o.position.set(t.x,t.y,t.z);o.rotation.set(0,t.a,0);o.scale.setScalar(t.s);o.updateMatrix();for(const m of meshes)m.setMatrixAt(m.count++,o.matrix);return true;};
+    o.position.set(t.x,t.y,t.z);o.rotation.set(t.lean,t.a,t.lean*.6);o.scale.set(t.s*t.w,t.s*t.h,t.s*t.w);o.updateMatrix();
+    const k=.82+.3*t.tint;col.setRGB(k*(1.08-.16*((t.tint*7)%1)),k,k*.92);
+    for(const m of meshes){m.setColorAt(m.count,col);m.setMatrixAt(m.count++,o.matrix);}return true;};
+  const shade=(t,r)=>{const m=extra.shadow;if(m.count>=Q.maxShadow)return;o.position.set(t.x,t.y+.12,t.z);o.rotation.set(0,0,0);o.scale.set(r,1,r);o.updateMatrix();m.setMatrixAt(m.count++,o.matrix);};
   function fill(x,z){
     for(const m of group.children)m.count=0;
     for(const h of heroes)group.parent.remove(h);heroes=[];mixers=[];solid=new Map();
@@ -172,7 +197,7 @@ export function buildVegetation(scene,gl,cfg,zones,ground,roads,water,cities){
     const all=T.list.flat().map(t=>[t,Math.hypot(t.x-x,t.z-z)]).filter(q=>q[1]<Q.far).sort((a,b)=>a[1]-b[1]);
     let n0=0,n1=0,nf=0,nh=0;
     for(const [t,d] of all){
-      const m=models[t.sp][t.v];
+      const m=models[t.sp][t.v];if(d<Q.lod1*1.4)shade(t,m.crown*t.s*t.w*.9);
       if(roadNear(t.x,t.z,12)){const k=Math.floor(t.x/8)+','+Math.floor(t.z/8);(solid.get(k)||solid.set(k,[]).get(k)).push({x:t.x,z:t.z,r:(cfg.trunkRadius[t.sp]??cfg.trunkRadius.default)*t.s});}
       if(d<Q.lod0&&nh<Q.hero){ // nearby heroes play the authored "Wind" clip
         const h=m.g.scene.clone(true);h.position.set(t.x,t.y,t.z);h.rotation.y=t.a;h.scale.setScalar(t.s);scene.add(h);heroes.push(h);
@@ -183,7 +208,9 @@ export function buildVegetation(scene,gl,cfg,zones,ground,roads,water,cities){
     }
     for(const [L,max] of[[G,Q.maxGrass],[P,Q.maxCrop]]){let n=0;
       for(const t of L.list.flat().map(t=>[t,Math.hypot(t.x-x,t.z-z)]).filter(q=>q[1]<Q.ground).sort((a,b)=>a[1]-b[1])){if(n>=max)break;if(put(models[t[0].sp][t[0].v].near,t[0],max))n++;}}
-    for(const m of group.children){m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;}
+    for(const [L,k,max,reach] of dress){const R=Q.ground*reach,D=L.near(x,z,R,12);missing||=D.missing;
+      for(const q of D.list.flat().map(t=>[t,Math.hypot(t.x-x,t.z-z)]).filter(q=>q[1]<R).sort((a,b)=>a[1]-b[1]))if(!put([extra[k]],q[0],Q[max]))break;}
+    for(const m of group.children){m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;}
   }
   init().catch(e=>console.error('Vegetation failed to load',e));
   return {

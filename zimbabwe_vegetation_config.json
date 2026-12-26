@@ -3,25 +3,26 @@
  "defaultQuality": "medium",
  "wind": {"dir": [0.8, 0.6], "strength": 1},
  "quality": {
-  "low":    {"far": 260, "lod0": 0,  "lod1": 55,  "ground": 45,  "hero": 0, "max0": 0,  "max1": 40,  "maxFar": 1800, "maxGrass": 500,  "maxCrop": 500},
-  "medium": {"far": 420, "lod0": 22, "lod1": 80,  "ground": 65,  "hero": 2, "max0": 4,  "max1": 80,  "maxFar": 5000, "maxGrass": 1200, "maxCrop": 1100},
-  "high":   {"far": 650, "lod0": 40, "lod1": 130, "ground": 100, "hero": 5, "max0": 10, "max1": 180, "maxFar": 9000, "maxGrass": 2800, "maxCrop": 2500}
+  "low":    {"pixelRatio": 1, "maxTuft": 700, "maxRock": 150, "maxShrub": 150, "maxShadow": 60, "far": 260, "lod0": 0,  "lod1": 55,  "ground": 45,  "hero": 0, "max0": 0,  "max1": 40,  "maxFar": 1800, "maxGrass": 500,  "maxCrop": 500},
+  "medium": {"pixelRatio": 1.5, "maxTuft": 2200, "maxRock": 450, "maxShrub": 450, "maxShadow": 180, "far": 420, "lod0": 22, "lod1": 80,  "ground": 65,  "hero": 2, "max0": 4,  "max1": 80,  "maxFar": 5000, "maxGrass": 1200, "maxCrop": 1100},
+  "high":   {"pixelRatio": 2, "maxTuft": 5000, "maxRock": 900, "maxShrub": 900, "maxShadow": 400, "far": 650, "lod0": 40, "lod1": 130, "ground": 100, "hero": 5, "max0": 10, "max1": 180, "maxFar": 9000, "maxGrass": 2800, "maxCrop": 2500}
  },
  "rainDensity": [[400, 0.25], [600, 0.45], [800, 0.65], [1000, 0.85], [1200, 1.0], [2000, 1.25]],
- "spacing": {"tree": 7, "grass": 2.6, "cropRow": 2.6, "cropPlant": 1.8},
+ "spacing": {"tree": 7, "grass": 2.6, "cropRow": 2.6, "cropPlant": 1.8, "tuft": 2.2, "rock": 9, "shrub": 8},
+ "roadside": {"band": 17, "density": 0.11, "accent": 0.14},
  "zones": {
-  "forest":                 {"colour": "#2f5a2c", "trees": 0.90, "grass": 0.55, "height": 1.10, "species": {"musasa": 3, "munondo": 4}, "grasses": {"thatching_grass": 1}},
-  "moist_savanna":          {"colour": "#6e8c3e", "trees": 0.55, "grass": 0.60, "height": 1.00, "species": {"musasa": 5, "munondo": 4}, "grasses": {"thatching_grass": 1}},
-  "mopane_woodland":        {"colour": "#94933f", "trees": 0.40, "grass": 0.22, "height": 0.95, "species": {"mopane": 30, "baobab": 1}, "grasses": {"spear_grass": 1}},
-  "mopane_scrub":           {"colour": "#a9a04c", "trees": 0.25, "grass": 0.18, "height": 0.60, "species": {"mopane": 25, "baobab": 1}, "grasses": {"spear_grass": 1}},
-  "dry_savanna":            {"colour": "#bda652", "trees": 0.18, "grass": 0.50, "height": 0.90, "species": {"musasa": 4, "munondo": 2}, "grasses": {"thatching_grass": 1, "spear_grass": 2}},
-  "dry_savanna_commercial": {"colour": "#c29b48", "trees": 0.14, "grass": 0.45, "height": 0.90, "species": {"musasa": 3, "munondo": 1}, "grasses": {"thatching_grass": 1, "spear_grass": 2}},
-  "grassland":              {"colour": "#b0a150", "trees": 0.03, "grass": 0.75, "height": 0.90, "species": {"musasa": 1}, "grasses": {"thatching_grass": 1, "spear_grass": 1}},
-  "cultivated":             {"colour": "#93704a", "trees": 0.05, "grass": 0.10, "height": 1.00, "species": {"musasa": 1}, "grasses": {"thatching_grass": 1}, "crops": {"maize": 3, "wheat": 1}}
+  "forest":                 {"colour": "#35522a", "trees": 0.9, "shrubs": 0.3, "grass": 0.55, "height": 1.10, "species": {"musasa": 3, "munondo": 4}, "grasses": {"thatching_grass": 1}},
+  "moist_savanna":          {"colour": "#66742f", "trees": 0.65, "shrubs": 0.35, "grass": 0.60, "height": 1.00, "species": {"musasa": 5, "munondo": 4, "acacia": 1}, "grasses": {"thatching_grass": 1}},
+  "mopane_woodland":        {"colour": "#85782f", "trees": 0.48, "shrubs": 0.3, "grass": 0.22, "height": 0.95, "species": {"mopane": 30, "acacia": 4, "baobab": 1}, "grasses": {"spear_grass": 1}},
+  "mopane_scrub":           {"colour": "#99833c", "trees": 0.32, "shrubs": 0.45, "grass": 0.18, "height": 0.60, "species": {"mopane": 25, "acacia": 5, "baobab": 2}, "grasses": {"spear_grass": 1}},
+  "dry_savanna":            {"colour": "#a68c3f", "trees": 0.28, "shrubs": 0.3, "grass": 0.50, "height": 0.90, "species": {"acacia": 4, "musasa": 3, "munondo": 2}, "grasses": {"thatching_grass": 1, "spear_grass": 2}},
+  "dry_savanna_commercial": {"colour": "#ab873e", "trees": 0.22, "shrubs": 0.22, "grass": 0.45, "height": 0.90, "species": {"acacia": 3, "musasa": 2, "munondo": 1}, "grasses": {"thatching_grass": 1, "spear_grass": 2}},
+  "grassland":              {"colour": "#9d8c42", "trees": 0.08, "shrubs": 0.1, "grass": 0.75, "height": 0.90, "species": {"acacia": 3, "musasa": 1}, "grasses": {"thatching_grass": 1, "spear_grass": 1}},
+  "cultivated":             {"colour": "#8a6440", "trees": 0.05, "shrubs": 0, "grass": 0.10, "height": 1.00, "species": {"musasa": 1, "acacia": 1}, "grasses": {"thatching_grass": 1}, "crops": {"maize": 3, "wheat": 1}}
  },
  "plantation": {"zones": ["forest","moist_savanna","grassland","dry_savanna"], "minRain": 1200, "block": 180, "share": 0.35, "species": ["pinus_patula", "eucalyptus_grandis"]},
- "town": {"radius": 330, "roadsideRadius": 650, "species": ["jacaranda", "flamboyant"], "density": 0.16},
+ "town": {"radius": 330, "roadsideRadius": 650, "species": ["jacaranda", "flamboyant"], "density": 0.16, "native": 0.35},
  "clear": {"road": 5, "grassRoad": 1.2, "maxSlope": 0.55},
- "species": ["flamboyant","jacaranda","musasa","mopane","munondo","baobab","eucalyptus_grandis","pinus_patula","thatching_grass","spear_grass","maize","wheat"],
+ "species": ["acacia","flamboyant","jacaranda","musasa","mopane","munondo","baobab","eucalyptus_grandis","pinus_patula","thatching_grass","spear_grass","maize","wheat"],
  "trunkRadius": {"baobab": 1.4, "default": 0.35}
 }
