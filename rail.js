@@ -13,7 +13,11 @@ export function buildRail(scene,cities,ground,plan){
       for(const k of[off-w,off+w]){const x=p.x+nx*k,z=p.z+nz*k;pos.push(x,ground(x,z)+up+(pts.lift?.[i]||0),z);}
       if(i){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a);}});
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,m));};
-  const path=list=>{const c=new THREE.CatmullRomCurve3(list,false,'centripetal');c.arcLengthDivisions=2000;return c.getSpacedPoints(Math.ceil(c.getLength()/8));};
+  // keep every line clear of town junctions and roundabouts
+  const clear=pts=>pts.forEach(p=>{for(const c of cities){const R=(c.radius??22)+16,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz);
+    if(d<R){const x=d>.5?dx/d:-.78,z=d>.5?dz/d:-.62;p.x=c.x+x*R;p.z=c.z+z*R;}}});
+  const path=list=>{const c=new THREE.CatmullRomCurve3(list,false,'centripetal');c.arcLengthDivisions=2000;const pts=c.getSpacedPoints(Math.ceil(c.getLength()/8));
+    clear(pts);for(let n=0;n<3;n++){for(let i=1;i<pts.length-1;i++)pts[i].lerp(pts[i-1].clone().add(pts[i+1]).multiplyScalar(.5),.5);clear(pts);}return pts;};
   const ballast=flat(0x77726a),steel=flat(0xb8bec4),ties=[];
   for(const [name,ids] of LINES){
     const s=ids.split(' ').filter(i=>by[i]).map(i=>by[i]);if(s.length<2)continue;
